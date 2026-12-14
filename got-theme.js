@@ -31,7 +31,7 @@
     var sword=document.createElement("div");
     sword.id="got-sword-cursor";
     sword.setAttribute("aria-hidden","true");
-    sword.innerHTML='<svg viewBox="0 0 64 64"><defs><linearGradient id="swordsteel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffffff"/><stop offset=".45" stop-color="#b7d0df"/><stop offset="1" stop-color="#536f83"/></linearGradient></defs><path d="M32 2L39 34L32 43L25 34Z" fill="url(#swordsteel)" stroke="#e8f4fa" stroke-width="1.4"/><path d="M32 7L32 41" stroke="#fff" stroke-width="1" opacity=".7"/><path d="M15 36L49 29L51 34L16 42Z" fill="#c8a66a" stroke="#f0d8a7" stroke-width="1.5"/><path d="M29 40L35 39L38 55L32 61L26 55Z" fill="#334c5e" stroke="#dceaf2" stroke-width="1.4"/><path d="M27 47L36 45M28 52L37 50" stroke="#c8a66a" stroke-width="2"/><circle cx="32" cy="59" r="3" fill="#d9e7ef" stroke="#fff"/></svg>';
+    sword.innerHTML='<img class="got-sword-image" src="https://w3.pngaura.com/assets/images/posts/transparent/674b40b645295_nazim121_war_sword_clipart_real_white_bg_--ar_32_--stylize_250_--v_5_f35823ae-e81a-4ae0-a329-a2de9d5435a9.png" alt="" draggable="false">';
     document.body.appendChild(sword);
     document.documentElement.classList.add("got-sword-cursor");
     document.addEventListener("pointermove",function(e){
