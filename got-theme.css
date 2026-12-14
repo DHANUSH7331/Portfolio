@@ -75,3 +75,38 @@ a, button, input, textarea { cursor: inherit; }
 .got-cursor-spark{position:fixed;z-index:81;width:5px;height:5px;border-radius:50%;pointer-events:none;background:#e7f3fa;box-shadow:0 0 12px 4px rgba(183,211,230,.65);transform:translate(-50%,-50%);transition:opacity .18s ease;}
 
 .got-throne-icon{width:86px;height:68px;overflow:visible;filter:drop-shadow(0 0 14px rgba(190,216,230,.22));}
+
+/* Visibility and layering corrections */
+body { position:relative; isolation:isolate; background:#040a10; }
+.got-dragon-backdrop { z-index:-3; }
+.got-pexels-video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:.48; filter:brightness(.58) saturate(.68) contrast(1.08); }
+.got-dragon-silhouette { position:absolute; width:min(66vw,900px); right:-7vw; top:7vh; opacity:.23; filter:drop-shadow(0 18px 36px rgba(0,0,0,.65)); animation:got-dragon-glide 18s ease-in-out infinite alternate; }
+.got-dragon-silhouette svg { display:block; width:100%; height:auto; }
+@keyframes got-dragon-glide { from {transform:translate3d(0,0,0) scale(.98)} to {transform:translate3d(-3vw,2vh,0) scale(1.04)} }
+.got-vignette { z-index:-2; }
+.got-hero-throne { position:absolute; z-index:0; right:clamp(18px,6vw,110px); top:49%; transform:translateY(-50%); width:clamp(190px,27vw,390px); pointer-events:none; opacity:.86; filter:drop-shadow(0 18px 35px rgba(0,0,0,.62)); }
+.got-throne-art { display:block; width:100%; height:auto; overflow:visible; }
+.got-throne-caption { display:block; margin-bottom:7px; text-align:center; color:#c7d7e1; font:600 10px/1 "Space Grotesk",sans-serif; letter-spacing:.42em; text-shadow:0 2px 16px #000; }
+.hero .status,.hero .name,.hero .hero-row,.hero .scroll-cue { position:relative; z-index:2; }
+.hero .name { max-width:72%; }
+.got-dragon-backdrop { background:radial-gradient(ellipse at 68% 40%,#243747 0%,#0b1621 42%,#03070c 100%); }
+.got-throne-seal { display:none; }
+@media (max-width:800px) {
+  .got-hero-throne { right:3vw; top:auto; bottom:11vh; transform:none; width:clamp(145px,36vw,230px); opacity:.46; }
+  .hero .name { max-width:100%; }
+  .got-dragon-silhouette { width:100vw; right:-30vw; top:10vh; opacity:.18; }
+  .got-pexels-video { opacity:.28; }
+}
+@media (hover:hover) and (pointer:fine) {
+  html.got-sword-cursor, html.got-sword-cursor * { cursor:none !important; }
+  #got-sword-cursor { position:fixed; z-index:999999; top:0; left:0; width:54px; height:54px; pointer-events:none; transform:translate3d(-20px,-7px,0) rotate(34deg); transform-origin:28px 28px; opacity:0; transition:opacity .12s ease; filter:drop-shadow(0 0 8px rgba(187,218,237,.65)); }
+  #got-sword-cursor.visible { opacity:1; }
+  #got-sword-cursor svg { display:block; width:100%; height:100%; overflow:visible; }
+  #got-sword-cursor.strike { animation:got-sword-strike .32s ease-out; }
+  @keyframes got-sword-strike { 0%{rotate:0deg} 35%{rotate:-58deg;filter:drop-shadow(0 0 20px rgba(239,246,250,.9))} 100%{rotate:0deg} }
+}
+@media (hover:none),(pointer:coarse) { #got-sword-cursor { display:none; } }
+@media (prefers-reduced-motion:reduce) {
+  .got-dragon-silhouette { animation:none; }
+  #got-sword-cursor { transition:none; }
+}
