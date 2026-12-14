@@ -15,6 +15,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./got-theme.css">
 </head>
 <body>
     <div class="loader" id="loader" role="status" aria-label="Loading" data-images="./WhatsApp%20Image%202026-01-28%20at%202.31.09%20PM.jpeg">
@@ -32,6 +33,13 @@
         <source src="./bg-loop.mp4" type="video/mp4">
     </video>
     <div class="silk-video-shade" aria-hidden="true"></div>
+    <div class="got-dragon-backdrop" aria-hidden="true">
+        <iframe src="https://www.youtube-nocookie.com/embed/to23_PXmxQM?autoplay=1&mute=1&loop=1&playlist=to23_PXmxQM&controls=0&modestbranding=1&playsinline=1&rel=0"
+            title="Animated dragon flying through a snowy mountain landscape" loading="eager"
+            allow="autoplay; encrypted-media; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <canvas id="got-snow" class="got-snow" aria-hidden="true"></canvas>
+    <div class="got-vignette" aria-hidden="true"></div>
     <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
 
     <header class="nav" id="nav">
@@ -81,6 +89,7 @@
                     <div class="cta reveal">
                         <a class="btn btn-solid" href="#projects">View projects</a>
                         <a class="btn btn-ghost" href="#contact">Contact me</a>
+                        <button class="got-dracarys" id="got-dracarys" type="button" aria-label="Release dragonfire">DRACARYS <span aria-hidden="true">✦</span></button>
                     </div>
                 </div>
             </div>
@@ -89,6 +98,7 @@
 
         <!-- ABOUT -->
         <section id="about" class="section">
+            <div class="got-throne-seal" aria-hidden="true"><span>⚔</span><small>THE IRON THRONE</small><span>⚔</span></div>
             <div class="section-head reveal">
                 <span class="eyebrow">Get to know me</span>
                 <h2>About</h2>
@@ -269,7 +279,7 @@
         <section id="contact" class="section contact ct">
             <div class="ct-bg" aria-hidden="true"><div class="ct-dots"></div><div class="ct-glow" id="ct-glow"></div></div>
 
-            <div class="ct-top">Local time <b id="clock">--:--:-- IST</b></div>
+            <div class="ct-top"><span>THE NORTH REMEMBERS · WINTER IS COMING</span><b id="clock">--:--:-- IST</b></div>
 
             <div class="ct-title" id="ct-title">
                 <h2 class="sr-only">Let&rsquo;s talk</h2>
@@ -338,7 +348,7 @@
             <p>SIRIKI SAI DHANUSH &copy; 2026</p>
             <a href="#home" class="to-top">Back to top &#8593;</a>
         </div>
-        <small class="media-credit">Background footage: <a href="https://www.pexels.com/video/dynamic-abstract-golden-fractal-animation-40036077/" target="_blank" rel="noopener noreferrer">Dynamic Abstract Golden Fractal Animation, Colin Jones / Pexels</a> (trimmed into a short seamless loop).</small>
+        <small class="media-credit">Dragon animation: <a href="https://www.youtube.com/watch?v=to23_PXmxQM" target="_blank" rel="noopener noreferrer">Animated Dragon (Wyvern) Flying through mountains</a>. Embedded from the creator’s YouTube video.</small>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
@@ -347,6 +357,7 @@
     <script src="./skills.js"></script>
     <script src="./contact.js"></script>
     <script src="./fx.js"></script>
+    <script src="./got-theme.js"></script>
 
     <!-- Landbot v3 Livechat integration (official embed code) -->
     <script type="module" src="https://cdn.landbot.io/landbot-3/landbot-3.0.0.mjs"></script>
