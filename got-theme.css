@@ -110,3 +110,35 @@ body { position:relative; isolation:isolate; background:#040a10; }
   .got-dragon-silhouette { animation:none; }
   #got-sword-cursor { transition:none; }
 }
+
+/* Critical stacking fix: the old negative-z video was painted behind the body's background. */
+body { position:relative; isolation:isolate; background:#040a10; }
+.got-dragon-backdrop { position:fixed; inset:0; z-index:0; overflow:hidden; pointer-events:none; background:#08111b; }
+.got-pexels-video { position:absolute; inset:0; display:block; width:100%; height:100%; object-fit:cover; opacity:.54; filter:brightness(.56) saturate(.64) contrast(1.15); }
+.got-vignette { position:fixed; inset:0; z-index:1; pointer-events:none; background:linear-gradient(90deg,rgba(2,7,12,.82),rgba(2,7,12,.38) 58%,rgba(2,7,12,.57)),linear-gradient(0deg,rgba(2,7,12,.78),transparent 38%,rgba(2,7,12,.18)); }
+header.nav, .mobile-menu, main, .footer { position:relative; z-index:2; }
+.progress { position:fixed; z-index:45; }
+.got-snow { z-index:40; }
+.got-hero-throne { position:absolute; z-index:3; right:clamp(18px,4.5vw,82px); top:50%; transform:translateY(-50%); width:clamp(230px,27vw,390px); margin:0; padding:10px 10px 8px; border:1px solid rgba(205,224,237,.35); background:linear-gradient(150deg,rgba(13,28,40,.88),rgba(3,8,13,.84)); box-shadow:0 24px 90px rgba(0,0,0,.58),0 0 42px rgba(169,202,224,.11); }
+.got-throne-caption { display:block; padding:5px 0 12px; color:#d9e7ef; font:600 10px/1 "Space Grotesk",sans-serif; letter-spacing:.34em; text-align:center; }
+.got-throne-photo { display:block; width:100%; height:clamp(330px,52vh,560px); object-fit:cover; object-position:50% 36%; filter:grayscale(.42) brightness(.68) contrast(1.22) saturate(.62); }
+.got-throne-credit { display:block; padding:9px 2px 2px; color:#aebfca; font:500 9px/1.4 "Inter",sans-serif; text-align:center; letter-spacing:.04em; text-decoration:none; }
+.got-throne-credit:hover { color:#f0f7fb; }
+.hero .name { max-width:65%; }
+.hero .hero-row { max-width:67%; }
+.media-credit { display:block; max-width:1100px; margin:12px auto 0; padding:0 24px 16px; color:#8fa3b1; font:400 10px/1.7 "Inter",sans-serif; text-align:center; }
+.media-credit a { color:#c5d8e4; text-decoration:underline; text-underline-offset:3px; }
+@media(max-width:900px){
+  .got-hero-throne { right:3vw; width:clamp(180px,34vw,260px); opacity:.83; }
+  .got-throne-photo { height:clamp(250px,38vh,390px); }
+  .hero .name { max-width:62%; }
+  .hero .hero-row { max-width:66%; }
+}
+@media(max-width:680px){
+  .got-hero-throne { right:14px; top:auto; bottom:10vh; transform:none; width:clamp(135px,38vw,190px); opacity:.48; padding:6px; }
+  .got-throne-photo { height:clamp(190px,29vh,270px); }
+  .got-throne-caption { font-size:8px; letter-spacing:.2em; padding-bottom:7px; }
+  .got-throne-credit { display:none; }
+  .hero .name,.hero .hero-row { max-width:100%; }
+  .got-pexels-video { opacity:.34; }
+}
