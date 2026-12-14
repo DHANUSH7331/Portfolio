@@ -16,7 +16,7 @@
   var cv = document.getElementById("ct-canvas");
   if (box && cv && cv.getContext) {
     var ctx = cv.getContext("2d");
-    var PAD = 90, COLORS = ["#ffe9d0", "#ff7a1a", "#b8691f"];
+    var PAD = 90, COLORS = ["#f3f9fc", "#c7dce8", "#8faabd"];
     var DESKTOP = ["LET\u2019S TALK"], MOBILE = ["LET\u2019S", "TALK"];
     var W = 0, H = 0, dpr = 1, n = 0, radius = 110, pull = 0, pullStart = 0, inView = false, ready = false, running = false;
     var tx, ty, px, py, vx, vy, thr, sz, col;
