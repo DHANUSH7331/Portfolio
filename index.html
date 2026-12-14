@@ -34,17 +34,9 @@
     </video>
     <div class="silk-video-shade" aria-hidden="true"></div>
     <div class="got-dragon-backdrop" aria-hidden="true">
-        <video class="got-pexels-video" autoplay muted loop playsinline preload="metadata" poster="https://images.pexels.com/videos/29633673/christmas-cold-flakes-night-29633673.jpeg?auto=compress&dpr=1&h=750&w=1260">
-            <source src="https://www.pexels.com/download/video/29633673/" type="video/mp4">
+        <video class="got-pexels-video" autoplay muted loop playsinline preload="auto" poster="https://images.pexels.com/videos/40974324/pexels-photo-40974324.jpeg?auto=compress&dpr=1&h=1080&w=1920">
+            <source src="https://www.pexels.com/download/video/40974324/" type="video/mp4">
         </video>
-        <div class="got-dragon-silhouette" aria-hidden="true">
-            <svg viewBox="0 0 820 430" role="presentation">
-                <path d="M397 207C350 159 291 76 203 45c34 50 51 101 55 148-48-43-103-60-171-59 72 38 103 83 126 127-57-22-111-23-170-1 97 14 152 53 204 99 44 37 94 53 158 38 68-16 123-63 182-112 55-46 121-65 206-58-58-41-121-53-184-38 41-46 84-71 143-82-82-16-155 7-218 65-28-49-25-98 11-150-75 35-126 91-148 163Z" fill="#101e2a"/>
-                <path d="M397 207C350 159 291 76 203 45c34 50 51 101 55 148-48-43-103-60-171-59 72 38 103 83 126 127-57-22-111-23-170-1 97 14 152 53 204 99 44 37 94 53 158 38 68-16 123-63 182-112 55-46 121-65 206-58-58-41-121-53-184-38 41-46 84-71 143-82-82-16-155 7-218 65-28-49-25-98 11-150-75 35-126 91-148 163Z" fill="none" stroke="#8ea8ba" stroke-width="4" opacity=".65"/>
-                <path d="M406 214l-42 101 52-21 43 38-18-118M406 214l49-87 4 98" fill="none" stroke="#b4c6d2" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-                <path d="M362 313l-52 58 88-24 58 28-39-58" fill="#101e2a" stroke="#8ea8ba" stroke-width="3"/>
-            </svg>
-        </div>
     </div>
     <canvas id="got-snow" class="got-snow" aria-hidden="true"></canvas>
     <div class="got-vignette" aria-hidden="true"></div>
@@ -76,47 +68,14 @@
         <!-- HERO -->
         <section id="home" class="hero" data-no-squeeze>
             <div class="status reveal"><span class="dot"></span><b>Junior Developer</b><span class="status-sep">at Expand Software Solutions</span></div>
-            <div class="got-hero-throne" aria-hidden="true">
-                <span class="got-throne-caption">THE IRON THRONE</span>
-                <svg class="got-throne-art" viewBox="0 0 360 520" role="presentation">
-                    <defs>
-                        <linearGradient id="throne-metal" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#edf5fa"/><stop offset=".42" stop-color="#728b9d"/><stop offset="1" stop-color="#263b4a"/>
-                        </linearGradient>
-                        <linearGradient id="throne-gold" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0" stop-color="#e7d2a5"/><stop offset="1" stop-color="#8e6f40"/>
-                        </linearGradient>
-                    </defs>
-                    <g fill="url(#throne-metal)" stroke="#dce9f1" stroke-width="2.2" stroke-linejoin="round">
-                        <path d="M178 18l-15 140 17-18 17 18-11-140z"/>
-                        <path d="M119 33l31 128 17-12-22-123z"/>
-                        <path d="M239 33l-31 128-17-12 22-123z"/>
-                        <path d="M68 65l75 112 18-14-66-112z"/>
-                        <path d="M292 65l-75 112-18-14 66-112z"/>
-                        <path d="M29 123l106 88 14-18-93-85z"/>
-                        <path d="M331 123l-106 88-14-18 93-85z"/>
-                        <path d="M94 14l22 163 17-12-13-160z"/>
-                        <path d="M266 14l-22 163-17-12 13-160z"/>
-                        <path d="M45 208l91 26-8 20-99-20z"/>
-                        <path d="M315 208l-91 26 8 20 99-20z"/>
-                        <path d="M88 166l184 0 35 54-29 112-196 0-29-112z"/>
-                        <path d="M103 190l154 0 19 34-24 84H108l-24-84z" fill="#162837"/>
-                        <path d="M66 218l-24 28 25 17 27-32z"/>
-                        <path d="M294 218l24 28-25 17-27-32z"/>
-                        <path d="M111 332h138l23 114H88z"/>
-                        <path d="M101 446l-12 45h64l18-45z"/>
-                        <path d="M259 446l12 45h-64l-18-45z"/>
-                    </g>
-                    <g fill="none" stroke="url(#throne-gold)" stroke-width="5" stroke-linecap="round">
-                        <path d="M180 180v155M104 228h152M119 272h122M124 306h112"/>
-                        <path d="M91 491h178"/>
-                    </g>
-                    <path d="M180 55l-8 74 8-8 8 8-8-74" fill="#e6f0f5"/>
-                    <g fill="#d7e6ef" opacity=".85">
-                        <circle cx="180" cy="18" r="5"/><circle cx="119" cy="33" r="4"/><circle cx="239" cy="33" r="4"/>
-                    </g>
-                </svg>
-            </div>
+            <figure class="got-hero-throne">
+                <figcaption class="got-throne-caption">THE IRON THRONE</figcaption>
+                <img class="got-throne-photo"
+                     src="https://upload.wikimedia.org/wikipedia/commons/f/f5/The_Iron_Throne_in_Leicester_Square_%2851307600342%29.jpg"
+                     alt="Photograph of the Iron Throne installation in Leicester Square, photographed by Matt Brown"
+                     loading="eager" decoding="async">
+                <a class="got-throne-credit" href="https://commons.wikimedia.org/wiki/File:The_Iron_Throne_in_Leicester_Square_(51307600342).jpg" target="_blank" rel="noopener noreferrer">Photograph: Matt Brown · CC BY 2.0</a>
+            </figure>
             <h1 class="name" aria-label="Siriki Sai Dhanush">
                 <span class="line"><span>Siriki Sai</span></span>
                 <span class="line accent"><span>Dhanush</span></span>
@@ -396,7 +355,10 @@
             <p>SIRIKI SAI DHANUSH &copy; 2026</p>
             <a href="#home" class="to-top">Back to top &#8593;</a>
         </div>
-        <small class="media-credit">Winter background footage: <a href="https://www.pexels.com/video/winter-night-snowfall-in-silent-darkness-29633673/" target="_blank" rel="noopener noreferrer">Winter Night Snowfall in Silent Darkness</a> by Christian Zimmermann on Pexels. The dragon silhouette and Iron Throne artwork are custom SVG illustrations.</small>
+        <small class="media-credit">
+            Dragon footage: <a href="https://www.pexels.com/video/dramatic-dragon-sculpture-at-sunset-40974324/" target="_blank" rel="noopener noreferrer">Dramatic Dragon Sculpture at Sunset</a> by Stephen Leonardi / Pexels (4K, 24 seconds). Snowfall is a CSS/Canvas effect.
+            Iron Throne photograph: <a href="https://commons.wikimedia.org/wiki/File:The_Iron_Throne_in_Leicester_Square_(51307600342).jpg" target="_blank" rel="noopener noreferrer">Matt Brown, Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noopener noreferrer">CC BY 2.0</a>; image darkened and cropped with CSS.
+        </small>
     </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
