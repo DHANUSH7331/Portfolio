@@ -1,0 +1,73 @@
+/* Westeros: Fire & Ice theme layer — original fan-inspired styling, no official franchise marks */
+:root {
+  --got-ice: #eaf4fb;
+  --got-frost: #b8cbd8;
+  --got-steel: #91a5b4;
+  --got-ember: #e36b36;
+  --got-gold: #c6a66a;
+  --got-night: #050a10;
+}
+html { scroll-behavior: smooth; }
+body { background: #050a10; color: var(--got-ice); cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M15 2L18 18 16 30 13 18Z' fill='%23dceaf3' stroke='%237b91a3' stroke-width='1'/%3E%3Cpath d='M8 13L23 13M15 10L15 17' stroke='%23c6a66a' stroke-width='2'/%3E%3C/svg%3E") 15 15, auto; }
+a, button, input, textarea { cursor: inherit; }
+::selection { background: rgba(183,211,230,.35); color: #fff; }
+.silk-video-bg, .silk-video-shade { opacity: 0 !important; pointer-events: none; }
+.got-dragon-backdrop { position: fixed; inset: 0; z-index: -3; overflow: hidden; pointer-events: none; background: radial-gradient(ellipse at 70% 35%,#243747 0%,#0b1621 42%,#03070c 100%); }
+.got-dragon-backdrop iframe { position:absolute; width:100vw; height:56.25vw; min-width:177.78vh; min-height:100vh; left:50%; top:50%; transform:translate(-50%,-50%); border:0; opacity:.34; filter: saturate(.68) contrast(1.12) brightness(.62); }
+.got-vignette { position:fixed; inset:0; z-index:-2; pointer-events:none; background:linear-gradient(90deg,rgba(2,7,12,.91),rgba(2,7,12,.48) 58%,rgba(2,7,12,.68)),linear-gradient(0deg,rgba(2,7,12,.8),transparent 35%,rgba(2,7,12,.3)); }
+.got-snow { position:fixed; inset:0; z-index:40; width:100%; height:100%; pointer-events:none; opacity:.72; }
+.nav { background:rgba(4,10,16,.72); border-bottom:1px solid rgba(190,215,230,.14); backdrop-filter:blur(18px); }
+.nav.scrolled { background:rgba(4,10,16,.94); }
+.brand-mark { background:linear-gradient(145deg,#eaf4fb,#879cac); color:#071019; box-shadow:0 0 22px rgba(195,222,239,.2); }
+.brand-name,.nav-links a { color:#d8e5ee; }
+.nav-links a.active,.nav-links a:hover { color:#fff; text-shadow:0 0 18px rgba(199,225,242,.55); }
+.progress span { background:linear-gradient(90deg,#8ba6b9,#eaf4fb,#c17b45); }
+.hero .status { color:#dce9f1; border-color:rgba(196,219,234,.25); background:rgba(9,20,30,.62); }
+.hero .status .dot { background:#b7d3e6; box-shadow:0 0 12px #b7d3e6; }
+.name { color:#f2f7fa; text-shadow:0 8px 45px rgba(0,0,0,.6); }
+.name .accent { color:#b9cbd8; }
+.eyebrow,.section-head .eyebrow,.xp-kicker,.pj-meta { color:#b8cbd8; }
+.btn-solid { color:#071019 !important; background:linear-gradient(135deg,#e8f2f8,#9db3c2) !important; border:1px solid #e7f2f8 !important; box-shadow:0 8px 30px rgba(174,205,225,.16); }
+.btn-ghost { border-color:rgba(206,225,238,.5) !important; color:#e6f0f6 !important; background:rgba(9,20,30,.48) !important; }
+.btn-ghost:hover,.btn-solid:hover { box-shadow:0 0 28px rgba(193,220,237,.25); transform:translateY(-3px); }
+.got-dracarys { display:inline-flex; align-items:center; gap:9px; border:1px solid rgba(221,117,69,.7); padding:13px 18px; background:rgba(50,17,12,.42); color:#ffb17c; font:700 11px/1 "Space Grotesk",sans-serif; letter-spacing:.22em; transition:.25s ease; }
+.got-dracarys:hover { color:#fff2e7; background:rgba(153,52,24,.55); box-shadow:0 0 28px rgba(231,92,43,.35); transform:translateY(-2px); }
+.got-dracarys span { color:#f08a4d; }
+.section,.stk { background:linear-gradient(180deg,rgba(5,12,19,.88),rgba(6,14,22,.92)); border-top:1px solid rgba(191,216,232,.1); }
+.section h2,.stk-heading h2,.xp-title,.ed-title,.pj-title { color:#e9f2f7; }
+.about-title,.about-words,.xp-desc,.ed-college,.pj-desc { color:#c4d3dd; }
+.got-throne-seal { display:flex; align-items:center; justify-content:center; gap:18px; margin:0 auto 34px; color:#b8cbd8; text-align:center; opacity:.82; }
+.got-throne-seal span { font-size:28px; color:#c6a66a; text-shadow:0 0 18px rgba(198,166,106,.35); }
+.got-throne-seal small { font:600 10px/1 "Space Grotesk",sans-serif; letter-spacing:.34em; }
+.xp,.ed,.pj,.card,.contact-form { border-color:rgba(183,208,224,.2) !important; background:rgba(10,20,29,.72) !important; box-shadow:0 18px 60px rgba(0,0,0,.24); }
+.xp-period,.xp-status,.ed-years,.ed-level,.pj-tags li { color:#b6c9d6; }
+.pj-tags li { border-color:rgba(183,208,224,.25); background:rgba(180,207,224,.07); }
+.skills-sec { background:linear-gradient(180deg,rgba(4,11,17,.9),rgba(9,19,28,.96)); }
+.outline { color:transparent !important; -webkit-text-stroke:1px #a9c0d0; }
+.sk-hint,.sk-list,.sk-orbit { color:#c9d9e3; }
+.footer { background:#03080d; color:#b8cbd8; border-top:1px solid rgba(190,215,230,.16); }
+.footer a { color:#e7f1f7; }
+.ct { color:#eaf4fb !important; background:radial-gradient(ellipse at 50% 0%,#dbe8f0 0%,#9fb3c1 34%,#263846 74%,#071019 100%) !important; overflow:hidden; }
+.ct::before { content:""; position:absolute; inset:0; pointer-events:none; opacity:.17; background:repeating-linear-gradient(125deg,transparent 0 42px,rgba(255,255,255,.14) 43px,transparent 44px 88px); }
+.ct .ct-bg { opacity:.15; }
+.ct .ct-top { color:#142431 !important; }
+.ct .ct-top b { color:#263f50 !important; }
+.ct .ct-title { filter:drop-shadow(0 12px 24px rgba(12,29,42,.18)); }
+.ct .ct-blurb,.ct .ct-list,.ct .ct-link,.ct .ct-copy { color:#102432 !important; }
+.ct .ct-link:hover { color:#fff !important; }
+.ct .ct-rowwrap { border-color:rgba(12,34,49,.25) !important; }
+.ct .ct-copy { border-color:rgba(12,34,49,.4) !important; }
+.ct .contact-form { color:#eaf4fb !important; background:rgba(5,16,25,.88) !important; border:1px solid rgba(237,247,252,.32) !important; }
+.ct .contact-form h3,.ct .contact-form label { color:#eaf4fb !important; }
+.ct .contact-form input,.ct .contact-form textarea { color:#eff7fb !important; background:rgba(220,237,247,.08) !important; border-color:rgba(220,237,247,.3) !important; }
+.ct .contact-form input::placeholder,.ct .contact-form textarea::placeholder { color:#9fb5c4 !important; }
+.ct .btn-solid { background:linear-gradient(135deg,#eff7fb,#a9c1d0) !important; }
+.ct .ct-marquee { color:rgba(9,28,42,.45) !important; }
+.ct .ct-marquee .o { color:rgba(255,255,255,.68) !important; }
+.ct .ct-cta { color:#102432 !important; }
+.ct .ct-ring { color:#102432; }
+.ct .form-status { color:#d9edf7 !important; }
+.got-fireburst { position:fixed; z-index:80; pointer-events:none; width:180px; height:180px; border-radius:50%; background:radial-gradient(circle,rgba(255,235,185,.9),rgba(244,112,47,.55) 22%,rgba(174,46,20,.2) 52%,transparent 72%); transform:translate(-50%,-50%) scale(.2); animation:got-fire .85s ease-out forwards; mix-blend-mode:screen; }
+@keyframes got-fire { 30%{opacity:1;transform:translate(-50%,-50%) scale(1.4)} 100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)} }
+@media(max-width:700px){ .got-dragon-backdrop iframe{opacity:.25;} .got-dracarys{padding:12px 14px;} .got-throne-seal{margin-bottom:22px;} }
+@media(prefers-reduced-motion:reduce){.got-fireburst{animation:none;display:none;}*{scroll-behavior:auto !important;}}
