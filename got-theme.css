@@ -5,11 +5,10 @@ body{position:relative;isolation:isolate;color:var(--got-ice);background:#040a10
 ::selection{background:rgba(183,211,230,.35);color:#fff}
 a,button{cursor:pointer}input,textarea{cursor:text}
 
-/* Single background stack: video, vignette, content, snow, progress. */
+/* Single background stack: official HBO footage, vignette, page, snow, progress. */
 .got-dragon-backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 72% 34%,rgba(43,67,83,.78),transparent 46%),linear-gradient(145deg,#142532 0%,#08131d 48%,#03070c 100%)}
-.got-dragon-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:.58;filter:brightness(.48) saturate(.68) contrast(1.13);transition:opacity .35s ease}
-.got-dragon-video[data-failed="true"]{display:none}
-.got-vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.86),rgba(2,7,12,.34) 62%,rgba(2,7,12,.64)),linear-gradient(0deg,rgba(2,7,12,.82),transparent 42%,rgba(2,7,12,.2))}
+.got-dragon-youtube{position:absolute;left:50%;top:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100vh;transform:translate(-50%,-50%);border:0;opacity:.72;filter:brightness(.78) saturate(.78) contrast(1.08);pointer-events:none}
+.got-vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.68),rgba(2,7,12,.28) 62%,rgba(2,7,12,.48)),linear-gradient(0deg,rgba(2,7,12,.7),transparent 48%,rgba(2,7,12,.1))}
 header.nav,.mobile-menu,main,.footer{position:relative;z-index:2}
 .nav{background:rgba(4,10,16,.76);border-bottom:1px solid rgba(190,215,230,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .nav.scrolled{background:rgba(4,10,16,.94)}
@@ -17,6 +16,9 @@ header.nav,.mobile-menu,main,.footer{position:relative;z-index:2}
 .brand-name,.nav-links a{color:#d8e5ee}
 .nav-links a.active,.nav-links a:hover{color:#fff;text-shadow:0 0 18px rgba(199,225,242,.55)}
 .progress{position:fixed;z-index:45}.progress span{background:linear-gradient(90deg,#8ba6b9,#eaf4fb,#c17b45)}
+
+/* Remove the oversized empty band above the hero content. The nav is fixed at the top. */
+.hero{min-height:100svh;padding-top:clamp(88px,10vh,108px);justify-content:flex-start}
 
 /* Hero. */
 .hero .status{color:#dce9f1;border-color:rgba(196,219,234,.25);background:rgba(9,20,30,.62)}
@@ -33,12 +35,12 @@ header.nav,.mobile-menu,main,.footer{position:relative;z-index:2}
 .got-dracarys:hover{color:#fff2e7;background:rgba(153,52,24,.55);box-shadow:0 0 28px rgba(231,92,43,.35);transform:translateY(-2px)}
 .got-dracarys span{color:#f08a4d}
 
-/* Original, self-contained sword-forged throne illustration. */
-.got-hero-throne{position:absolute;z-index:3;top:50%;right:clamp(16px,4.5vw,82px);width:clamp(205px,28vw,380px);margin:0;transform:translateY(-50%);pointer-events:none;opacity:.88;filter:drop-shadow(0 24px 36px rgba(0,0,0,.72))}
+/* Actual Iron Throne PNG from the linked source. */
+.got-hero-throne{position:absolute;z-index:3;top:48%;right:clamp(16px,4vw,62px);width:clamp(240px,30vw,410px);margin:0;transform:translateY(-50%);pointer-events:none;opacity:.9}
 .got-throne-caption{display:block;margin:0 0 4px;color:#d9e7ef;font:600 10px/1.3 "Space Grotesk",sans-serif;letter-spacing:.34em;text-align:center;text-shadow:0 2px 16px #000}
-.got-throne-art{display:block;width:100%;height:auto;overflow:visible}
+.got-throne-photo{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;filter:drop-shadow(0 24px 36px rgba(0,0,0,.72))}
 
-/* Shared winter palette. */
+ /* Shared winter palette. */
 .section,.stk{background:linear-gradient(180deg,rgba(5,12,19,.9),rgba(6,14,22,.95));border-top:1px solid rgba(191,216,232,.1)}
 .section h2,.stk-heading h2,.xp-title,.ed-title,.pj-title{color:#e9f2f7}
 .about-title,.about-words,.xp-desc,.ed-college,.pj-desc{color:#c4d3dd}
@@ -53,22 +55,36 @@ header.nav,.mobile-menu,main,.footer{position:relative;z-index:2}
 .media-credit{display:block;max-width:1100px;margin:12px auto 0;padding:0 24px 16px;color:#8fa3b1;font:400 10px/1.7 "Inter",sans-serif;text-align:center}
 .media-credit a{color:#c5d8e4;text-decoration:underline;text-underline-offset:3px}
 
-/* Contact is an icy glass panel; text and form contrast are explicit. */
-.ct{color:#102432!important;background:radial-gradient(ellipse at 50% 0%,#e7f0f5 0%,#b9cbd6 36%,#617888 76%,#101f2a 100%)!important;overflow:hidden}
-.ct::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;background:repeating-linear-gradient(125deg,transparent 0 42px,rgba(255,255,255,.14) 43px,transparent 44px 88px)}
-.ct .ct-bg{opacity:.15}.ct .ct-top{color:#142431!important}.ct .ct-top b{color:#263f50!important}
-.ct .ct-title{filter:drop-shadow(0 12px 24px rgba(12,29,42,.18))}
-.ct .ct-blurb,.ct .ct-list,.ct .ct-link,.ct .ct-copy{color:#102432!important}
-.ct .ct-link:hover{color:#fff!important}.ct .ct-rowwrap{border-color:rgba(12,34,49,.25)!important}
-.ct .ct-copy{border-color:rgba(12,34,49,.4)!important}
-.ct .contact-form{color:#eaf4fb!important;background:rgba(5,16,25,.9)!important;border:1px solid rgba(237,247,252,.34)!important}
+/* Contact returns to the same dark winter palette: no pale/white panel background. */
+.ct{color:#e8f1f6!important;background:linear-gradient(180deg,#0b1822 0%,#07111a 55%,#040a10 100%)!important;overflow:hidden;border-top:1px solid rgba(190,215,230,.13)}
+.ct::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.055;background:repeating-linear-gradient(125deg,transparent 0 42px,rgba(210,231,243,.18) 43px,transparent 44px 88px)}
+.ct .ct-bg{opacity:.25}
+.ct .ct-dots{background-image:radial-gradient(rgba(205,225,237,.12) 1px,transparent 1.3px)}
+.ct .ct-glow{background:radial-gradient(circle,rgba(166,205,226,.12) 0%,rgba(166,205,226,.035) 40%,transparent 68%)}
+.ct .ct-top{color:#a9bfcd!important}.ct .ct-top b{color:#e1edf3!important}
+.ct .ct-title{filter:drop-shadow(0 12px 24px rgba(0,0,0,.35))}
+.ct .ct-blurb,.ct .ct-list,.ct .ct-link{color:#d9e6ed!important}
+.ct .ct-blurb p:first-child{color:#f0f6f9!important}
+.ct .ct-blurb p+p{color:#aebfca!important}
+.ct .ct-lab,.ct .ct-lab svg{color:#a8bfce!important}
+.ct .ct-rowwrap{border-color:rgba(190,215,230,.2)!important}
+.ct .ct-wipe{background:#c5d8e3}
+.ct .ct-rowwrap:hover .ct-link,.ct .ct-rowwrap:focus-within .ct-link{color:#07131b!important}
+.ct .ct-rowwrap:hover .ct-lab,.ct .ct-rowwrap:focus-within .ct-lab,
+.ct .ct-rowwrap:hover .ct-lab svg,.ct .ct-rowwrap:focus-within .ct-lab svg{color:#1a2c38!important}
+.ct .ct-copy{color:#d8e5ed!important;background:rgba(8,19,28,.9)!important;border-color:rgba(190,215,230,.35)!important}
+.ct .ct-copy:hover{color:#07131b!important;background:#c5d8e3!important;border-color:#c5d8e3!important}
+.ct .contact-form{color:#eaf4fb!important;background:rgba(7,17,26,.88)!important;border:1px solid rgba(190,215,230,.24)!important;box-shadow:0 18px 60px rgba(0,0,0,.32)!important}
 .ct .contact-form h3,.ct .contact-form label{color:#eaf4fb!important}
-.ct .contact-form input,.ct .contact-form textarea{color:#eff7fb!important;background:rgba(220,237,247,.08)!important;border-color:rgba(220,237,247,.3)!important}
-.ct .contact-form input::placeholder,.ct .contact-form textarea::placeholder{color:#9fb5c4!important}
-.ct .btn-solid{background:linear-gradient(135deg,#eff7fb,#a9c1d0)!important}
-.ct .ct-marquee{color:rgba(9,28,42,.45)!important}.ct .ct-marquee .o{color:rgba(255,255,255,.68)!important}
-.ct .ct-cta{color:#102432!important}.ct .ct-ring{color:#102432}.ct .form-status{color:#d9edf7!important}
-
+.ct .contact-form input,.ct .contact-form textarea{color:#eff7fb!important;background:rgba(220,237,247,.055)!important;border-color:rgba(220,237,247,.22)!important}
+.ct .contact-form input::placeholder,.ct .contact-form textarea::placeholder{color:#8298a8!important}
+.ct .btn-solid{color:#071019!important;background:linear-gradient(135deg,#e8f2f8,#9db3c2)!important;border-color:#dcebf3!important}
+.ct .ct-marquee{border-color:rgba(190,215,230,.18)}
+.ct .ct-marquee .ct-group span{color:#d8e5ed}
+.ct .ct-marquee .o{color:transparent!important;-webkit-text-stroke:1px rgba(211,230,240,.7)}
+.ct .ct-marquee .ct-group i{color:#c6a66a}
+.ct .ct-cta{color:#102432!important;background:linear-gradient(145deg,#e4eff5,#8fa9b9)!important;box-shadow:0 0 45px rgba(156,190,209,.16)}
+.ct .ct-ring{color:#102432}.ct .form-status{color:#d9edf7!important}
 /* Effects. */
 .got-fireburst{position:fixed;z-index:80;pointer-events:none;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,235,185,.9),rgba(244,112,47,.55) 22%,rgba(174,46,20,.2) 52%,transparent 72%);transform:translate(-50%,-50%) scale(.2);animation:got-fire .85s ease-out forwards;mix-blend-mode:screen}
 @keyframes got-fire{30%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}}
@@ -81,14 +97,14 @@ header.nav,.mobile-menu,main,.footer{position:relative;z-index:2}
 html.got-sword-cursor,html.got-sword-cursor *{cursor:none!important}
 
 @media(max-width:900px){
- .got-hero-throne{right:2vw;width:clamp(170px,30vw,245px);opacity:.76}
+ .got-hero-throne{right:2vw;width:clamp(200px,32vw,285px);opacity:.86}
  .hero .name{max-width:64%}.hero .hero-row{max-width:65%}
 }
 @media(max-width:680px){
- .got-hero-throne{top:auto;right:3vw;bottom:6vh;width:clamp(104px,30vw,150px);transform:none;opacity:.58}
+ .got-hero-throne{top:auto;right:2vw;bottom:4vh;width:clamp(116px,30vw,160px);transform:none;opacity:.76}
  .got-throne-caption{font-size:7px;letter-spacing:.18em}
  .hero .name,.hero .hero-row{max-width:100%}
- .got-dragon-video{opacity:.34}.got-dracarys{padding:12px 14px}
+ .got-dragon-youtube{opacity:.55}.got-dracarys{padding:12px 14px}
  .media-credit{padding-inline:16px}
 }
 @media(hover:none),(pointer:coarse){
