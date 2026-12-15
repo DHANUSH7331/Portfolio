@@ -6,9 +6,9 @@ body{position:relative;isolation:isolate;color:var(--got-ice);background:#040a10
 a,button{cursor:pointer}input,textarea{cursor:text}
 
 /* Single background stack: official HBO footage, vignette, page, snow, progress. */
-.got-dragon-backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 72% 34%,rgba(43,67,83,.78),transparent 46%),linear-gradient(145deg,#142532 0%,#08131d 48%,#03070c 100%)}
-.got-dragon-youtube{position:absolute;left:50%;top:50%;width:100vw;height:56.25vw;min-width:177.78vh;min-height:100vh;transform:translate(-50%,-50%);border:0;opacity:.72;filter:brightness(.78) saturate(.78) contrast(1.08);pointer-events:none}
-.got-vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(2,7,12,.68),rgba(2,7,12,.28) 62%,rgba(2,7,12,.48)),linear-gradient(0deg,rgba(2,7,12,.7),transparent 48%,rgba(2,7,12,.1))}
+.got-dragon-backdrop{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:#050a10}
+.got-dragon-video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;opacity:1;filter:none;transform:none}
+.got-vignette{display:none}
 header.nav,.mobile-menu,main,.footer{position:relative;z-index:2}
 .nav{background:rgba(4,10,16,.76);border-bottom:1px solid rgba(190,215,230,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .nav.scrolled{background:rgba(4,10,16,.94)}
@@ -18,7 +18,7 @@ header.nav,.mobile-menu,main,.footer{position:relative;z-index:2}
 .progress{position:fixed;z-index:45}.progress span{background:linear-gradient(90deg,#8ba6b9,#eaf4fb,#c17b45)}
 
 /* Remove the oversized empty band above the hero content. The nav is fixed at the top. */
-.hero{min-height:100svh;padding-top:clamp(88px,10vh,108px);justify-content:flex-start}
+.hero{min-height:100svh;padding-top:84px;padding-bottom:58px;justify-content:flex-start}
 
 /* Hero. */
 .hero .status{color:#dce9f1;border-color:rgba(196,219,234,.25);background:rgba(9,20,30,.62)}
@@ -36,12 +36,12 @@ header.nav,.mobile-menu,main,.footer{position:relative;z-index:2}
 .got-dracarys span{color:#f08a4d}
 
 /* Actual Iron Throne PNG from the linked source. */
-.got-hero-throne{position:absolute;z-index:3;top:48%;right:clamp(16px,4vw,62px);width:clamp(240px,30vw,410px);margin:0;transform:translateY(-50%);pointer-events:none;opacity:.9}
+.got-hero-throne{position:absolute;z-index:3;top:50%;right:clamp(16px,3vw,48px);width:clamp(190px,24vw,310px);margin:0;transform:translateY(-50%);pointer-events:none;opacity:.94}
 .got-throne-caption{display:block;margin:0 0 4px;color:#d9e7ef;font:600 10px/1.3 "Space Grotesk",sans-serif;letter-spacing:.34em;text-align:center;text-shadow:0 2px 16px #000}
 .got-throne-photo{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;filter:drop-shadow(0 24px 36px rgba(0,0,0,.72))}
 
  /* Shared winter palette. */
-.section,.stk{background:linear-gradient(180deg,rgba(5,12,19,.9),rgba(6,14,22,.95));border-top:1px solid rgba(191,216,232,.1)}
+.section,.stk{background:linear-gradient(180deg,rgba(5,12,19,.62),rgba(6,14,22,.76));border-top:1px solid rgba(191,216,232,.1)}
 .section h2,.stk-heading h2,.xp-title,.ed-title,.pj-title{color:#e9f2f7}
 .about-title,.about-words,.xp-desc,.ed-college,.pj-desc{color:#c4d3dd}
 .xp,.ed,.pj,.card,.contact-form{border-color:rgba(183,208,224,.2)!important;background:rgba(10,20,29,.72)!important;box-shadow:0 18px 60px rgba(0,0,0,.24)}
@@ -56,7 +56,7 @@ header.nav,.mobile-menu,main,.footer{position:relative;z-index:2}
 .media-credit a{color:#c5d8e4;text-decoration:underline;text-underline-offset:3px}
 
 /* Contact returns to the same dark winter palette: no pale/white panel background. */
-.ct{color:#e8f1f6!important;background:linear-gradient(180deg,#0b1822 0%,#07111a 55%,#040a10 100%)!important;overflow:hidden;border-top:1px solid rgba(190,215,230,.13)}
+.ct{color:#e8f1f6!important;background:linear-gradient(180deg,rgba(11,24,34,.78) 0%,rgba(7,17,26,.84) 55%,rgba(4,10,16,.9) 100%)!important;overflow:hidden;border-top:1px solid rgba(190,215,230,.13)}
 .ct::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.055;background:repeating-linear-gradient(125deg,transparent 0 42px,rgba(210,231,243,.18) 43px,transparent 44px 88px)}
 .ct .ct-bg{opacity:.25}
 .ct .ct-dots{background-image:radial-gradient(rgba(205,225,237,.12) 1px,transparent 1.3px)}
@@ -104,7 +104,7 @@ html.got-sword-cursor,html.got-sword-cursor *{cursor:none!important}
  .got-hero-throne{top:auto;right:2vw;bottom:4vh;width:clamp(116px,30vw,160px);transform:none;opacity:.76}
  .got-throne-caption{font-size:7px;letter-spacing:.18em}
  .hero .name,.hero .hero-row{max-width:100%}
- .got-dragon-youtube{opacity:.55}.got-dracarys{padding:12px 14px}
+ .got-dragon-video{object-position:50% 50%}.got-dracarys{padding:12px 14px}
  .media-credit{padding-inline:16px}
 }
 @media(hover:none),(pointer:coarse){
