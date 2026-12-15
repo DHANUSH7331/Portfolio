@@ -236,44 +236,7 @@
   });
   startSnow();
 
-  /* 3. Game of Thrones Valyrian Steel Sword Cursor */
-  if (!reduceMotion && window.matchMedia &&
-      window.matchMedia("(hover: hover) and (pointer: fine)").matches && document.body) {
-    var sword = document.createElement("div");
-    sword.id = "got-sword-cursor";
-    sword.setAttribute("aria-hidden", "true");
-    sword.innerHTML = '<svg viewBox="0 0 64 92" aria-hidden="true" focusable="false">' +
-      '<defs><linearGradient id="got-blade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#607887"/><stop offset=".48" stop-color="#f2f8fb"/><stop offset="1" stop-color="#718895"/></linearGradient>' +
-      '<linearGradient id="got-hilt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d49b"/><stop offset="1" stop-color="#8c6634"/></linearGradient></defs>' +
-      '<path d="M32 3 43 65 32 78 21 65Z" fill="url(#got-blade)" stroke="#e8f2f7" stroke-width="1.2"/>' +
-      '<path d="M32 9 34 65" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/>' +
-      '<path d="M12 61Q32 69 52 61L48 70Q32 76 16 70Z" fill="url(#got-hilt)" stroke="#e2c58c" stroke-width="1.2"/>' +
-      '<path d="M28 70 36 70 36 87 28 87Z" fill="#263b48" stroke="#c6a66a" stroke-width="1.3"/>' +
-      '<path d="M25 88Q32 82 39 88L32 92Z" fill="url(#got-hilt)" stroke="#e2c58c" stroke-width="1"/>' +
-      '<circle cx="32" cy="65" r="3.4" fill="#d9e8ef" stroke="#7f98a7" stroke-width="1"/></svg>';
-    document.body.appendChild(sword);
-    document.documentElement.classList.add("got-sword-cursor");
-
-    document.addEventListener("pointermove", function (e) {
-      if (e.pointerType === "touch") return;
-      var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
-      if (tag === "input" || tag === "textarea") {
-        sword.classList.remove("visible");
-        return;
-      }
-      sword.style.left = e.clientX + "px";
-      sword.style.top = e.clientY + "px";
-      sword.classList.add("visible");
-    }, { passive: true });
-
-    document.addEventListener("pointerdown", function () {
-      sword.classList.remove("strike");
-      void sword.offsetWidth;
-      sword.classList.add("strike");
-    });
-    document.addEventListener("pointerleave", function () { sword.classList.remove("visible"); });
-    window.addEventListener("blur", function () { sword.classList.remove("visible"); });
-  }
+  /* 3. Sword cursor intentionally removed: keep the native pointer. */
 
   /* 4. DRACARYS Dragonfire Action */
   var button = document.getElementById("got-dracarys");
