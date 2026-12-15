@@ -198,20 +198,4 @@
     });
   }
 
-  /* ---------- Background footage playback (unchanged behaviour) ---------- */
-  var video = document.getElementById("silk-video-bg");
-  if (video) {
-    video.muted = true;
-    video.defaultMuted = true;
-    video.playsInline = true;
-    var start = function () {
-      var p = video.play();
-      if (p && typeof p.catch === "function") p.catch(function () {});
-    };
-    if (video.readyState >= 2) start();
-    else video.addEventListener("canplay", start, { once: true });
-    document.addEventListener("visibilitychange", function () {
-      if (!document.hidden && video.paused) start();
-    });
-  }
 })();
