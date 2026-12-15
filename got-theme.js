@@ -3,15 +3,7 @@
   "use strict";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Keep a gradient fallback visible if the remote dragon footage fails. */
-  var video = document.querySelector(".got-dragon-video");
-  if (video) {
-    video.muted = true; video.defaultMuted = true; video.playsInline = true;
-    video.addEventListener("error", function () { video.setAttribute("data-failed", "true"); });
-    video.addEventListener("playing", function () { video.removeAttribute("data-failed"); });
-    var playAttempt = video.play();
-    if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(function () {});
-  }
+  /* Dragon footage is an official YouTube embed; the CSS gradient stays beneath it as a fallback. */
 
   /* Local snow animation pauses when the tab is hidden. */
   var canvas = document.getElementById("got-snow");
