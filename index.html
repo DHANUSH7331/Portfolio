@@ -5,17 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Siriki Sai Dhanush | Developer Portfolio</title>
     <meta name="description" content="Siriki Sai Dhanush, junior developer at Expand Software Solutions. Python, Django, data analytics and AI-assisted automation.">
-    <meta name="theme-color" content="#090806">
+    <meta name="theme-color" content="#05080d">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Siriki Sai Dhanush | Developer Portfolio">
     <meta property="og:description" content="Python, Django, data analytics and AI-assisted automation projects.">
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23090806'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23ff7a1a'%3ESD%3C/text%3E%3C/svg%3E">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2305080d'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23dcecf9'%3ESD%3C/text%3E%3C/svg%3E">
     <script>document.documentElement.classList.add('js');</script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Cinzel:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
-    <link rel="stylesheet" href="./got-theme.css">
 </head>
 <body>
     <div class="loader" id="loader" role="status" aria-label="Loading" data-images="./WhatsApp%20Image%202026-01-28%20at%202.31.09%20PM.jpeg">
@@ -23,20 +22,20 @@
         <div class="loader-ring">
             <div class="loader-glow" aria-hidden="true"></div>
             <div class="loader-dash" aria-hidden="true"></div>
-            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/><circle id="loader-arc" cx="60" cy="60" r="54" fill="none" stroke="#ff7a1a" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/><circle id="loader-arc" cx="60" cy="60" r="54" fill="none" stroke="#dcecf9" stroke-width="2" stroke-linecap="round"/></svg>
             <div class="loader-count"><b id="loader-num">00</b><small>%</small></div>
         </div>
     </div>
 
-    <div class="got-dragon-backdrop" id="got-dragon-backdrop" aria-hidden="true">
-        <canvas id="got-dragon-canvas" class="got-dragon-canvas"></canvas>
-    </div>
-    <canvas id="got-snow" class="got-snow" aria-hidden="true"></canvas>
-    <div class="got-vignette" aria-hidden="true"></div>
+    <!-- Background footage -->
+    <video id="silk-video-bg" class="silk-video-bg" autoplay muted loop playsinline webkit-playsinline preload="auto" aria-hidden="true" tabindex="-1" poster="./bg-dragon-poster.jpg">
+        <source src="./bg-dragon.mp4" type="video/mp4">
+    </video>
+    <div class="silk-video-shade" aria-hidden="true"></div>
     <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
 
     <header class="nav" id="nav">
-        <a class="brand" href="#home" aria-label="Siriki Sai Dhanush, home"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M5 28 10 17 9 8 17 13 24 5 29 13 39 10 36 20 43 27 33 29 29 39 23 32 15 40 14 30Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/><path d="m14 22 7 2-4 5m13-6-6 2 5 5m-5-11 1 7m-8-11 3 4m10-3-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="m21 30 3 5 3-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><span class="brand-name">Siriki Sai Dhanush</span></a>
+        <a class="brand" href="#home" aria-label="Siriki Sai Dhanush, home"><span class="brand-mark">SD</span><span class="brand-name">Siriki Sai Dhanush</span></a>
         <nav class="nav-links" aria-label="Main navigation">
             <a href="#about">About</a>
             <a href="#experience">Experience</a>
@@ -61,16 +60,7 @@
         <!-- HERO -->
         <section id="home" class="hero" data-no-squeeze>
             <div class="status reveal"><span class="dot"></span><b>Junior Developer</b><span class="status-sep">at Expand Software Solutions</span></div>
-            <figure class="got-hero-throne" aria-hidden="true">
-                <span class="got-throne-caption">IRON THRONE</span>
-                <img
-                    class="got-throne-photo"
-                    src="https://e7.pngegg.com/pngimages/739/529/png-clipart-iron-throne-world-of-a-song-of-ice-and-fire-chair-robb-stark-throne-miscellaneous-game.png"
-                    alt=""
-                    loading="eager"
-                    decoding="async"
-                    onerror="this.closest('.got-hero-throne').classList.add('fallback-svg')">
-            </figure>
+            <p class="got-motto reveal">Winter is coming</p>
             <h1 class="name" aria-label="Siriki Sai Dhanush">
                 <span class="line"><span>Siriki Sai</span></span>
                 <span class="line accent"><span>Dhanush</span></span>
@@ -92,7 +82,6 @@
                     <div class="cta reveal">
                         <a class="btn btn-solid" href="#projects">View projects</a>
                         <a class="btn btn-ghost" href="#contact">Contact me</a>
-                        <button class="got-dracarys" id="got-dracarys" type="button" aria-label="Release dragonfire">DRACARYS <span aria-hidden="true">✦</span></button>
                     </div>
                 </div>
             </div>
@@ -278,10 +267,26 @@
         </section>
 
         <!-- CONTACT -->
+        <section id="throne" class="section throne">
+            <div class="section-head reveal">
+                <span class="eyebrow">Claim the seat</span>
+                <h2>The Iron Throne</h2>
+            </div>
+            <div class="throne-grid">
+                <div class="throne-art reveal" id="throne-art" aria-hidden="true"></div>
+                <div class="throne-copy">
+                    <p class="throne-lead reveal">A seat forged from a thousand blades. A realm that needs builders.</p>
+                    <p class="throne-txt reveal">I carry Python, Django and data into every project, and I build what the realm needs: dashboards, backend systems and automations that hold up when winter comes.</p>
+                    <button class="dracarys-btn reveal" id="dracarys-btn" type="button" aria-label="Dracarys: breathe dragonfire across the page">Dracarys</button>
+                    <p class="dracarys-hint reveal">Press the button, or type it</p>
+                </div>
+            </div>
+        </section>
+
         <section id="contact" class="section contact ct">
             <div class="ct-bg" aria-hidden="true"><div class="ct-dots"></div><div class="ct-glow" id="ct-glow"></div></div>
 
-            <div class="ct-top"><span>THE NORTH REMEMBERS · WINTER IS COMING</span><b id="clock">--:--:-- IST</b></div>
+            <div class="ct-top">Local time <b id="clock">--:--:-- IST</b></div>
 
             <div class="ct-title" id="ct-title">
                 <h2 class="sr-only">Let&rsquo;s talk</h2>
@@ -350,10 +355,10 @@
             <p>SIRIKI SAI DHANUSH &copy; 2026</p>
             <a href="#home" class="to-top">Back to top &#8593;</a>
         </div>
-        <small class="media-credit">
-            Westeros Winter &amp; Dragon Backdrop: Custom canvas dragon flight, falling snow &amp; Dracarys ember effects.
-        </small>
+        <small class="media-credit">Background footage: AI-generated dragon over snowy mountains (Google Gemini Omni), compressed for web.</small>
     </footer>
+
+    <button class="dracarys-fab" id="dracarys-fab" type="button" aria-label="Dracarys: breathe dragonfire across the page">Dracarys</button>
 
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
@@ -361,7 +366,7 @@
     <script src="./skills.js"></script>
     <script src="./contact.js"></script>
     <script src="./fx.js"></script>
-    <script src="./got-theme.js"></script>
+    <script src="./got.js"></script>
 
     <!-- Landbot v3 Livechat integration (official embed code) -->
     <script type="module" src="https://cdn.landbot.io/landbot-3/landbot-3.0.0.mjs"></script>

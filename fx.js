@@ -81,10 +81,11 @@
     });
   })();
 
-  /* ================= Square trail cursor ================= */
+  /* ================= Sword cursor (Game of Thrones) ================= */
   (function () {
     if (window.matchMedia("(hover: none), (pointer: coarse)").matches) return;
-    var N = 12, HALF = 5;
+    var N = 12, HALF = 5, TIP = 2;
+    var SWORD = '<svg viewBox="0 0 30 30" aria-hidden="true"><path class="blade-c" d="M2 2 L5.2 3.4 L18.4 16.6 L16.6 18.4 L3.4 5.2 Z"/><path d="M4.4 4.4 L16.8 16.8" stroke="#9fc6e8" stroke-width=".5" fill="none"/><path d="M12.9 20.1 L20.1 12.9 L22.3 15.1 L15.1 22.3 Z" fill="#7d8c9c" stroke="#c9d8e6" stroke-width=".4"/><path d="M19 19 L25 25" stroke="#4d5a68" stroke-width="2.2" stroke-linecap="round"/><circle cx="26.2" cy="26.2" r="1.8" fill="#b9c7d6"/></svg>';
     var wrap = doc.createElement("div"); wrap.className = "cur-wrap"; wrap.setAttribute("aria-hidden", "true");
     var trailW = [], trailI = [], i;
     for (i = N - 1; i >= 0; i--) {
@@ -93,7 +94,7 @@
       w.appendChild(s); wrap.appendChild(w); trailW[i] = w; trailI[i] = s;
     }
     var mainW = doc.createElement("div"); mainW.className = "cur";
-    var mainI = doc.createElement("div"); mainI.className = "cur-main";
+    var mainI = doc.createElement("div"); mainI.className = "cur-main"; mainI.innerHTML = SWORD;
     mainW.appendChild(mainI); wrap.appendChild(mainW);
     body.appendChild(wrap);
     var st = doc.createElement("style"); st.textContent = "html, html * { cursor: none !important; }"; doc.head.appendChild(st);
@@ -102,17 +103,21 @@
     var target = { x: 0, y: 0 }, main = { x: 0, y: 0 }, trail = [];
     for (i = 0; i < N; i++) trail.push({ x: 0, y: 0 });
     var SEL = 'a, button, input, textarea, select, label, summary, [role="button"], [data-cursor="hover"]';
-    function place(el, p) { el.style.transform = "translate3d(" + (p.x - HALF) + "px," + (p.y - HALF) + "px,0)"; }
-    function paintAll() { place(mainW, main); for (var k = 0; k < N; k++) place(trailW[k], trail[k]); }
+    function place(el, p, off) { el.style.transform = "translate3d(" + (p.x - off) + "px," + (p.y - off) + "px,0)"; }
+    function paintAll() { place(mainW, main, TIP); for (var k = 0; k < N; k++) place(trailW[k], trail[k], HALF); }
     function look() {
-      mainI.style.transform = shown ? "scale(" + ((hov ? 2.6 : 1) * (down ? 0.7 : 1)) + ") rotate(" + (hov ? 45 : 0) + "deg)" : "scale(0) rotate(0deg)";
+      var burning = html.classList.contains("dracarys-on");
+      var hot = hov || burning;
+      mainI.style.transform = shown ? "scale(" + ((hov ? 1.18 : 1) * (down ? 0.86 : 1)) + ") rotate(" + (down ? -14 : hov ? -8 : 0) + "deg)" : "scale(0) rotate(0deg)";
       mainI.style.opacity = shown ? "1" : "0";
-      mainI.style.backgroundColor = "rgba(255,122,26," + (hov ? 0.12 : 1) + ")";
+      mainI.classList.toggle("hot", hot);
       for (var k = 0; k < N; k++) {
-        trailI[k].style.opacity = shown && !hov ? String(0.5 * (1 - k / N)) : "0";
-        trailI[k].style.transform = "scale(" + (shown ? (1 - k / N * 0.55) * (down ? 0.8 : 1) : 0) + ")";
+        trailI[k].classList.toggle("hot", hot);
+        trailI[k].style.opacity = shown ? String(0.55 * (1 - k / N)) : "0";
+        trailI[k].style.transform = "scale(" + (shown ? (1 - k / N * 0.6) * (down ? 0.8 : 1) : 0) + ")";
       }
     }
+    new MutationObserver(function () { if (shown) look(); }).observe(html, { attributes: true, attributeFilter: ["class"] });
     function snap(x, y) {
       target.x = main.x = x; target.y = main.y = y;
       for (var k = 0; k < N; k++) { trail[k].x = x; trail[k].y = y; }
