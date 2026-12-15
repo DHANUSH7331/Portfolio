@@ -1,67 +1,95 @@
-/* Westeros visual effects: snowfall, sword cursor trail and Dracarys interaction */
-(function(){
+/* Westeros visual effects: local snowfall, SVG sword cursor and Dracarys interaction. */
+(function () {
   "use strict";
-  var canvas=document.getElementById("got-snow");
-  var ctx=canvas&&canvas.getContext("2d");
-  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var flakes=[],w=0,h=0,dpr=Math.min(window.devicePixelRatio||1,1.6);
-  function resize(){
-    if(!canvas||!ctx)return;
-    w=window.innerWidth;h=window.innerHeight;
-    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
-    canvas.style.width=w+"px";canvas.style.height=h+"px";
-    ctx.setTransform(dpr,0,0,dpr,0,0);
-    var count=Math.min(150,Math.round(w*h/9500));
-    flakes=Array.from({length:count},function(){return{x:Math.random()*w,y:Math.random()*h,r:.5+Math.random()*2.1,v:.35+Math.random()*1.15,s:(Math.random()-.5)*.55,a:.25+Math.random()*.55};});
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* Keep a gradient fallback visible if the remote dragon footage fails. */
+  var video = document.querySelector(".got-dragon-video");
+  if (video) {
+    video.muted = true; video.defaultMuted = true; video.playsInline = true;
+    video.addEventListener("error", function () { video.setAttribute("data-failed", "true"); });
+    video.addEventListener("playing", function () { video.removeAttribute("data-failed"); });
+    var playAttempt = video.play();
+    if (playAttempt && typeof playAttempt.catch === "function") playAttempt.catch(function () {});
   }
-  function snow(){
-    if(!ctx||reduce)return;
-    ctx.clearRect(0,0,w,h);
-    flakes.forEach(function(f){
-      f.y+=f.v;f.x+=f.s+Math.sin(f.y*.009)*.22;
-      if(f.y>h+5){f.y=-5;f.x=Math.random()*w;}
-      if(f.x>w+5)f.x=-5;if(f.x< -5)f.x=w+5;
-      ctx.beginPath();ctx.fillStyle="rgba(231,243,250,"+f.a+")";ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();
+
+  /* Local snow animation pauses when the tab is hidden. */
+  var canvas = document.getElementById("got-snow");
+  var ctx = canvas && canvas.getContext ? canvas.getContext("2d") : null;
+  var flakes = [], width = 0, height = 0, dpr = Math.min(window.devicePixelRatio || 1, 1.5), snowFrame = 0;
+  function resizeSnow() {
+    if (!canvas || !ctx) return;
+    width = window.innerWidth; height = window.innerHeight;
+    canvas.width = Math.round(width * dpr); canvas.height = Math.round(height * dpr);
+    canvas.style.width = width + "px"; canvas.style.height = height + "px";
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var count = Math.min(110, Math.max(35, Math.round(width * height / 12500)));
+    flakes = Array.from({ length: count }, function () {
+      return { x: Math.random() * width, y: Math.random() * height, radius: .55 + Math.random() * 1.8,
+        speed: .35 + Math.random() * .95, drift: (Math.random() - .5) * .48, alpha: .24 + Math.random() * .5 };
     });
-    requestAnimationFrame(snow);
   }
-  resize();window.addEventListener("resize",resize,{passive:true});if(!reduce)snow();
-  /* A real DOM sword follows the pointer; larger than a cursor asset so it remains visible. */
-  if(!reduce&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
-    var sword=document.createElement("div");
-    sword.id="got-sword-cursor";
-    sword.setAttribute("aria-hidden","true");
-    sword.innerHTML='<img class="got-sword-image" src="https://w3.pngaura.com/assets/images/posts/transparent/674b40b645295_nazim121_war_sword_clipart_real_white_bg_--ar_32_--stylize_250_--v_5_f35823ae-e81a-4ae0-a329-a2de9d5435a9.png" alt="" draggable="false">';
+  function drawSnow() {
+    if (!ctx || reduceMotion || document.hidden) { snowFrame = 0; return; }
+    ctx.clearRect(0, 0, width, height);
+    flakes.forEach(function (f) {
+      f.y += f.speed; f.x += f.drift + Math.sin(f.y * .009) * .18;
+      if (f.y > height + 5) { f.y = -5; f.x = Math.random() * width; }
+      if (f.x > width + 5) f.x = -5;
+      if (f.x < -5) f.x = width + 5;
+      ctx.beginPath(); ctx.fillStyle = "rgba(231,243,250," + f.alpha + ")";
+      ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2); ctx.fill();
+    });
+    snowFrame = window.requestAnimationFrame(drawSnow);
+  }
+  function startSnow() {
+    if (!reduceMotion && ctx && !document.hidden && !snowFrame) snowFrame = window.requestAnimationFrame(drawSnow);
+  }
+  resizeSnow();
+  window.addEventListener("resize", resizeSnow, { passive: true });
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden && snowFrame) { window.cancelAnimationFrame(snowFrame); snowFrame = 0; }
+    else startSnow();
+  });
+  startSnow();
+
+  /* Inline SVG sword: no external cursor asset and no invisible-cursor failure mode. */
+  if (!reduceMotion && window.matchMedia &&
+      window.matchMedia("(hover: hover) and (pointer: fine)").matches && document.body) {
+    var sword = document.createElement("div");
+    sword.id = "got-sword-cursor"; sword.setAttribute("aria-hidden", "true");
+    sword.innerHTML = '<svg viewBox="0 0 64 92" aria-hidden="true" focusable="false">' +
+      '<defs><linearGradient id="got-blade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#607887"/><stop offset=".48" stop-color="#f2f8fb"/><stop offset="1" stop-color="#718895"/></linearGradient>' +
+      '<linearGradient id="got-hilt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0d49b"/><stop offset="1" stop-color="#8c6634"/></linearGradient></defs>' +
+      '<path d="M32 3 43 65 32 78 21 65Z" fill="url(#got-blade)" stroke="#e8f2f7" stroke-width="1.2"/>' +
+      '<path d="M32 9 34 65" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.4"/>' +
+      '<path d="M12 61Q32 69 52 61L48 70Q32 76 16 70Z" fill="url(#got-hilt)" stroke="#e2c58c" stroke-width="1.2"/>' +
+      '<path d="M28 70 36 70 36 87 28 87Z" fill="#263b48" stroke="#c6a66a" stroke-width="1.3"/>' +
+      '<path d="M25 88Q32 82 39 88L32 92Z" fill="url(#got-hilt)" stroke="#e2c58c" stroke-width="1"/>' +
+      '<circle cx="32" cy="65" r="3.4" fill="#d9e8ef" stroke="#7f98a7" stroke-width="1"/></svg>';
     document.body.appendChild(sword);
     document.documentElement.classList.add("got-sword-cursor");
-    document.addEventListener("pointermove",function(e){
+    document.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "touch") return;
+      sword.style.left = e.clientX + "px"; sword.style.top = e.clientY + "px";
       sword.classList.add("visible");
-      sword.style.left=e.clientX+"px";
-      sword.style.top=e.clientY+"px";
-    },{passive:true});
-    document.addEventListener("pointerdown",function(){
-      sword.classList.remove("strike");
-      void sword.offsetWidth;
-      sword.classList.add("strike");
+    }, { passive: true });
+    document.addEventListener("pointerdown", function () {
+      sword.classList.remove("strike"); void sword.offsetWidth; sword.classList.add("strike");
     });
-    document.addEventListener("pointerleave",function(){sword.classList.remove("visible");});
+    document.addEventListener("pointerleave", function () { sword.classList.remove("visible"); });
+    window.addEventListener("blur", function () { sword.classList.remove("visible"); });
   }
-  var btn=document.getElementById("got-dracarys");
-  if(btn)btn.addEventListener("click",function(e){
-    var burst=document.createElement("span");burst.className="got-fireburst";
-    burst.style.left=e.clientX+"px";burst.style.top=e.clientY+"px";document.body.appendChild(burst);
-    window.setTimeout(function(){burst.remove();},900);
-    btn.textContent="DRACARYS ✦";
-    window.setTimeout(function(){btn.innerHTML='DRACARYS <span aria-hidden="true">✦</span>';},1100);
+
+  /* Dracarys is a visual-only fireburst; it does not play audio. */
+  var button = document.getElementById("got-dracarys");
+  if (button) button.addEventListener("click", function (e) {
+    if (!reduceMotion) {
+      var burst = document.createElement("span"); burst.className = "got-fireburst";
+      burst.style.left = e.clientX + "px"; burst.style.top = e.clientY + "px";
+      document.body.appendChild(burst); window.setTimeout(function () { burst.remove(); }, 900);
+    }
+    button.textContent = "DRACARYS ✦";
+    window.setTimeout(function () { button.innerHTML = 'DRACARYS <span aria-hidden="true">✦</span>'; }, 1100);
   });
-  if(!reduce&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
-    var trail=null,last=0;
-    document.addEventListener("pointermove",function(e){
-      var now=Date.now();if(now-last<85)return;last=now;
-      if(!trail){trail=document.createElement("i");trail.className="got-cursor-spark";document.body.appendChild(trail);}
-      trail.style.left=e.clientX+"px";trail.style.top=e.clientY+"px";
-      trail.style.opacity=".8";
-      window.setTimeout(function(){if(trail)trail.style.opacity="0";},160);
-    },{passive:true});
-  }
 })();
