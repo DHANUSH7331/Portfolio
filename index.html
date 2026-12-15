@@ -28,13 +28,12 @@
         </div>
     </div>
 
-    <!-- User-selected Vlipsy Game of Thrones clip: Jon Snow prepares for battle. -->
-    <div class="got-dragon-backdrop" aria-hidden="true">
-        <video class="got-dragon-video" autoplay muted loop playsinline webkit-playsinline preload="metadata"
-               poster="https://cdn.vlipsy.com/clips/0tpi77OR/preview.jpg" aria-hidden="true" tabindex="-1">
-            <source src="https://cdn.vlipsy.com/clips/meta/0tpi77OR/480p-watermark.mp4" type="video/mp4">
-        </video>
-    </div>
+    <!--
+      The old free Vlipsy source was 480p and watermarked.
+      Add the licensed clean 4K download as ./got-jon-snow-4k.mp4 before restoring this video element.
+      Until then, keep the winter backdrop clean rather than displaying the watermark.
+    -->
+    <div class="got-dragon-backdrop" aria-hidden="true"></div>
     <canvas id="got-snow" class="got-snow" aria-hidden="true"></canvas>
     <div class="got-vignette" aria-hidden="true"></div>
     <div class="progress" aria-hidden="true"><span id="progress-fill"></span></div>
@@ -65,12 +64,11 @@
         <!-- HERO -->
         <section id="home" class="hero" data-no-squeeze>
             <div class="status reveal"><span class="dot"></span><b>Junior Developer</b><span class="status-sep">at Expand Software Solutions</span></div>
-            <figure class="got-hero-throne">
-                <figcaption class="got-throne-caption">THE IRON THRONE</figcaption>
+            <figure class="got-hero-throne" aria-hidden="true">
                 <img
                     class="got-throne-photo"
-                    src="https://www.kindpng.com/picc/m/5-52157_daenerys-targaryen-iron-throne-jon-snow-robert-baratheon.png"
-                    alt="The Iron Throne from Game of Thrones, built from swords"
+                    src="https://e7.pngegg.com/pngimages/971/36/png-clipart-iron-throne-eddard-stark-throne-miscellaneous-game.png"
+                    alt=""
                     loading="eager"
                     decoding="async">
             </figure>
