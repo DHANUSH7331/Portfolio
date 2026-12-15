@@ -95,13 +95,7 @@ main{position:relative;z-index:2}
 .got-fireburst{position:fixed;z-index:80;pointer-events:none;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,235,185,.9),rgba(244,112,47,.55) 22%,rgba(174,46,20,.2) 52%,transparent 72%);transform:translate(-50%,-50%) scale(.2);animation:got-fire .85s ease-out forwards;mix-blend-mode:screen}
 @keyframes got-fire{30%{opacity:1;transform:translate(-50%,-50%) scale(1.4)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.2)}}
 .got-snow{position:fixed;inset:0;z-index:40;width:100%;height:100%;pointer-events:none;opacity:.72}
-#got-sword-cursor{position:fixed;z-index:99998;top:0;left:0;width:54px;height:76px;pointer-events:none;opacity:0;transform:translate(-50%,-7%) rotate(29deg);transform-origin:50% 12%;filter:drop-shadow(0 0 8px rgba(187,218,237,.72));transition:opacity .12s ease}
-#got-sword-cursor.visible{opacity:1}
-#got-sword-cursor svg{display:block;width:100%;height:100%;overflow:visible}
-#got-sword-cursor.strike{animation:got-sword-strike .32s ease-out}
-@keyframes got-sword-strike{0%{rotate:0deg}35%{rotate:-58deg;filter:drop-shadow(0 0 20px rgba(239,246,250,.95))}100%{rotate:0deg}}
-html.got-sword-cursor,html.got-sword-cursor *{cursor:none!important}
-
+35%{rotate:-58deg;filter:drop-shadow(0 0 20px rgba(239,246,250,.95))}100%{rotate:0deg}}
 @media(max-width:900px){
  .got-hero-throne{right:2vw;width:clamp(200px,32vw,285px);opacity:.86}
  .hero .name{max-width:64%}.hero .hero-row{max-width:65%}
@@ -114,74 +108,79 @@ html.got-sword-cursor,html.got-sword-cursor *{cursor:none!important}
  .media-credit{padding-inline:16px}
 }
 @media(hover:none),(pointer:coarse){
- #got-sword-cursor{display:none}
- html.got-sword-cursor,html.got-sword-cursor *{cursor:auto!important}
-}
+ }
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
- .got-fireburst,#got-sword-cursor{animation:none!important;transition:none!important}
- .got-fireburst{display:none}
+ .got-fireburst,.got-fireburst{display:none}
 }
 
 
-/* ===== Hero refinement: bring the name forward and blend the transparent throne ===== */
-.got-dragon-backdrop {
-  background:
-    radial-gradient(ellipse at 68% 46%, rgba(73, 105, 126, .22) 0%, rgba(15, 31, 44, .12) 34%, transparent 64%),
-    linear-gradient(115deg, #03080d 0%, #07111a 48%, #03080d 100%);
+
+
+/* ===== Final hero fixes: no sword cursor, no name gap, true transparent throne ===== */
+.got-hero-throne {
+  position: absolute !important;
+  z-index: 2 !important;
+  top: 51% !important;
+  right: clamp(20px, 4vw, 64px) !important;
+  bottom: auto !important;
+  width: clamp(190px, 24vw, 320px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: translateY(-50%) !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  opacity: .82 !important;
+  pointer-events: none !important;
 }
-.got-dragon-backdrop::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(90deg, rgba(2, 6, 10, .56), transparent 58%, rgba(2, 6, 10, .28));
+.got-throne-caption { display: none !important; }
+.got-throne-photo {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 68vh !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  mix-blend-mode: normal !important;
+  filter: drop-shadow(0 16px 28px rgba(0,0,0,.48)) !important;
 }
 .hero {
-  padding-top: clamp(68px, 8vh, 88px);
-  padding-bottom: 34px;
-  justify-content: flex-start;
+  padding-top: clamp(82px, 10vh, 104px) !important;
+  padding-bottom: 52px !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
 }
 .hero .status {
-  margin: 0 0 12px;
+  margin: 0 0 12px !important;
 }
 .hero .name {
-  position: relative;
-  z-index: 4;
-  max-width: min(70%, 1080px);
-  margin: 0;
-  line-height: .84;
+  display: block !important;
+  position: relative !important;
+  z-index: 4 !important;
+  max-width: min(70%, 1040px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: .86 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.hero .name .line {
+  display: block !important;
+  overflow: visible !important;
+  padding-bottom: .06em !important;
 }
 .hero .name .line > span {
+  display: block !important;
   transform: none !important;
+  opacity: 1 !important;
 }
-.got-hero-throne {
-  position: absolute;
-  z-index: 2;
-  top: 50%;
-  right: clamp(8px, 3vw, 38px);
-  width: clamp(190px, 26vw, 340px);
-  margin: 0;
-  transform: translateY(-50%);
-  padding: 0;
-  background: transparent !important;
-  border: 0;
-  box-shadow: none;
-  opacity: .9;
-  pointer-events: none;
-}
-.got-throne-caption {
-  display: none !important;
-}
-.got-throne-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 68vh;
-  object-fit: contain;
-  background: transparent !important;
-  mix-blend-mode: screen;
-  filter: brightness(1.08) drop-shadow(0 14px 24px rgba(0, 0, 0, .46));
+.hero .hero-row {
+  position: relative;
+  z-index: 4;
+  margin-top: 22px !important;
 }
 .hero .status,
 .hero .name,
@@ -191,174 +190,26 @@ html.got-sword-cursor,html.got-sword-cursor *{cursor:none!important}
   z-index: 4;
 }
 @media (max-width: 900px) {
-  .hero .name { max-width: 72%; }
+  .hero .name { max-width: 73% !important; }
   .got-hero-throne {
-    right: 1vw;
-    width: clamp(175px, 31vw, 270px);
-    opacity: .82;
-  }
-}
-@media (max-width: 680px) {
-  .hero .name,
-  .hero .hero-row { max-width: 100%; }
-  .got-hero-throne {
-    top: auto;
-    right: 0;
-    bottom: 5vh;
-    width: clamp(108px, 31vw, 150px);
-    transform: none;
-    opacity: .78;
-  }
-}
-
-
-/* ===== Enhanced Dragon Backdrop, Snowfall, Let's Talk Snow Glow & Dracarys ===== */
-.got-dragon-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  overflow: hidden;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 72% 32%, rgba(118, 162, 194, 0.22) 0%, rgba(16, 35, 50, 0.14) 36%, transparent 68%),
-    linear-gradient(125deg, #03080e 0%, #07131e 50%, #03080e 100%);
-}
-.got-dragon-canvas {
-  position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  opacity: 0.92;
-  pointer-events: none;
-}
-.got-snow {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  opacity: 0.88;
-}
-.got-hero-throne.fallback-svg .got-throne-photo {
-  display: none;
-}
-.got-throne-fallback {
-  display: none;
-}
-.got-hero-throne.fallback-svg .got-throne-fallback {
-  display: block;
-  width: 100%;
-  height: auto;
-  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.85));
-}
-
-/* Snow-bright Let's Talk section styling */
-#ct-title {
-  position: relative;
-}
-#ct-canvas {
-  filter: drop-shadow(0 0 18px rgba(236, 248, 255, 0.42)) drop-shadow(0 8px 28px rgba(0, 0, 0, 0.65));
-}
-.ct .ct-top span,
-.ct .ct-blurb p:first-child,
-.ct .contact-form h3 {
-  color: #f4faff !important;
-  text-shadow: 0 0 14px rgba(226, 243, 255, 0.28);
-}
-
-/* Dracarys dragonfire wave & ember state */
-body.got-dracarys-active .got-dragon-backdrop {
-  background:
-    radial-gradient(circle at 66% 42%, rgba(255, 132, 48, 0.36) 0%, rgba(168, 42, 14, 0.22) 38%, transparent 70%),
-    linear-gradient(125deg, #0e0503 0%, #1d0905 52%, #090403 100%);
-  transition: background 0.45s ease;
-}
-.got-dracarys-wave {
-  position: fixed;
-  inset: 0;
-  z-index: 75;
-  pointer-events: none;
-  background: radial-gradient(circle at var(--dracarys-x, 50%) var(--dracarys-y, 50%),
-    rgba(255, 244, 200, 0.72) 0%,
-    rgba(255, 128, 38, 0.45) 26%,
-    rgba(184, 38, 12, 0.22) 52%,
-    transparent 74%);
-  animation: got-dracarys-flash 1.35s ease-out forwards;
-  mix-blend-mode: screen;
-}
-@keyframes got-dracarys-flash {
-  0% { opacity: 0.95; transform: scale(0.35); }
-  40% { opacity: 0.85; transform: scale(1.15); }
-  100% { opacity: 0; transform: scale(1.65); }
-}
-
-/* ===== Hero spacing, name clearance near Iron Throne & slight font-size tune ===== */
-.hero {
-  padding-top: 48px !important;
-  padding-bottom: 24px !important;
-  justify-content: flex-start !important;
-}
-.hero .status {
-  margin: 0 0 4px !important;
-}
-.hero .name {
-  position: relative;
-  z-index: 4;
-  max-width: min(58%, 880px) !important;
-  margin: 0 !important;
-  font-size: clamp(2.4rem, min(9.2vw, 13.5vh), 7.25rem) !important;
-  line-height: 0.9 !important;
-  overflow: visible !important;
-}
-.hero .name .line {
-  overflow: visible !important;
-  padding-bottom: 0.06em !important;
-}
-.hero .name .line > span {
-  transform: none !important;
-}
-.got-hero-throne {
-  position: absolute !important;
-  z-index: 2 !important;
-  top: 50% !important;
-  right: clamp(12px, 3vw, 38px) !important;
-  width: clamp(175px, 24vw, 295px) !important;
-  transform: translateY(-50%) !important;
-  pointer-events: none;
-}
-.got-throne-photo {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 64vh;
-  object-fit: contain;
-  mix-blend-mode: lighten;
-  filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.72));
-}
-@media (max-width: 900px) {
-  .hero .name {
-    max-width: 60% !important;
-    font-size: clamp(2.15rem, 8.2vw, 4.6rem) !important;
-  }
-  .got-hero-throne {
-    width: clamp(145px, 27vw, 225px) !important;
+    right: 2vw !important;
+    width: clamp(170px, 30vw, 260px) !important;
+    opacity: .76 !important;
   }
 }
 @media (max-width: 680px) {
   .hero {
-    padding-top: 56px !important;
+    padding-top: 86px !important;
+    padding-bottom: 34px !important;
   }
-  .hero .name {
-    max-width: 100% !important;
-    font-size: clamp(2rem, 10vw, 3.25rem) !important;
-  }
+  .hero .name,
+  .hero .hero-row { max-width: 100% !important; }
   .got-hero-throne {
     top: auto !important;
-    bottom: 20px !important;
-    right: 12px !important;
-    width: clamp(105px, 27vw, 145px) !important;
+    right: 0 !important;
+    bottom: 3vh !important;
+    width: clamp(108px, 30vw, 148px) !important;
     transform: none !important;
+    opacity: .7 !important;
   }
 }
