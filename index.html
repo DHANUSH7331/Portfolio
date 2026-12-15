@@ -28,11 +28,18 @@
         </div>
     </div>
 
-    <!-- Dragon backdrop with a local gradient fallback. -->
+    <!-- Official Game of Thrones footage, embedded from HBO's verified YouTube channel. -->
     <div class="got-dragon-backdrop" aria-hidden="true">
-        <video class="got-dragon-video" autoplay muted loop playsinline webkit-playsinline preload="metadata" aria-hidden="true" tabindex="-1">
-            <source src="https://cdn.pixabay.com/video/2026/02/25/336626_large.mp4" type="video/mp4">
-        </video>
+        <iframe
+            class="got-dragon-youtube"
+            src="https://www.youtube-nocookie.com/embed/1Mlhnt0jMlg?autoplay=1&amp;mute=1&amp;controls=0&amp;loop=1&amp;playlist=1Mlhnt0jMlg&amp;playsinline=1&amp;rel=0&amp;modestbranding=1&amp;disablekb=1"
+            title="Game of Thrones Season 7 official HBO trailer"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            referrerpolicy="strict-origin-when-cross-origin"
+            loading="eager"
+            tabindex="-1"
+            aria-hidden="true">
+        </iframe>
     </div>
     <canvas id="got-snow" class="got-snow" aria-hidden="true"></canvas>
     <div class="got-vignette" aria-hidden="true"></div>
@@ -64,52 +71,14 @@
         <!-- HERO -->
         <section id="home" class="hero" data-no-squeeze>
             <div class="status reveal"><span class="dot"></span><b>Junior Developer</b><span class="status-sep">at Expand Software Solutions</span></div>
-            <figure class="got-hero-throne" aria-label="Original sword-forged fantasy throne illustration">
+            <figure class="got-hero-throne">
                 <figcaption class="got-throne-caption">THE IRON THRONE</figcaption>
-                <svg class="got-throne-art" viewBox="0 0 420 570" role="img" aria-labelledby="throne-title throne-desc">
-                    <title id="throne-title">A throne forged from swords</title>
-                    <desc id="throne-desc">An original fantasy illustration of a dark steel throne surrounded by upright and crossed swords.</desc>
-                    <defs>
-                        <linearGradient id="throne-steel" x1="0" y1="0" x2="1" y2="1">
-                            <stop offset="0" stop-color="#f0f6fa"/><stop offset=".22" stop-color="#8298a8"/>
-                            <stop offset=".52" stop-color="#344653"/><stop offset=".78" stop-color="#a9bac5"/><stop offset="1" stop-color="#243440"/>
-                        </linearGradient>
-                        <linearGradient id="throne-dark" x1="0" y1="0" x2="0" y2="1">
-                            <stop offset="0" stop-color="#607482"/><stop offset=".48" stop-color="#1b2b36"/><stop offset="1" stop-color="#0b151d"/>
-                        </linearGradient>
-                        <filter id="throne-shadow" x="-35%" y="-25%" width="170%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
-                    </defs>
-                    <ellipse cx="210" cy="520" rx="150" ry="22" fill="#000" opacity=".58" filter="url(#throne-shadow)"/>
-                    <g fill="url(#throne-steel)" stroke="#dce8ef" stroke-opacity=".65" stroke-width="2" stroke-linejoin="round">
-                        <path d="M72 370 55 112 73 143 91 24 110 145 127 370Z"/>
-                        <path d="M105 352 100 86 116 116 137 38 152 124 156 352Z"/>
-                        <path d="M142 330 148 72 164 112 184 15 201 116 193 330Z"/>
-                        <path d="M184 316 199 90 213 128 234 28 247 134 232 316Z"/>
-                        <path d="M221 320 250 92 260 130 286 43 293 145 270 338Z"/>
-                        <path d="M260 340 294 112 306 149 331 48 337 168 306 365Z"/>
-                        <path d="M294 365 346 152 357 185 382 92 376 245 337 390Z"/>
-                        <path d="M77 350 31 212 55 228 25 154 95 235 126 364Z"/>
-                        <path d="M310 367 365 236 387 245 411 174 391 282 348 397Z"/>
-                    </g>
-                    <g fill="none" stroke="#243642" stroke-width="5" stroke-linecap="round" opacity=".9">
-                        <path d="M87 160 111 192 127 160M119 150 146 184 163 151M166 146 191 182 208 145M214 151 240 185 257 149M266 168 291 199 308 164M318 190 342 219 359 185"/>
-                    </g>
-                    <path d="M112 285 307 285 330 394 296 444 120 444 89 394Z" fill="url(#throne-dark)" stroke="#9eafba" stroke-width="4"/>
-                    <path d="M125 300 292 300 306 382 283 410 132 410 108 382Z" fill="#172833" stroke="#6d8391" stroke-width="3"/>
-                    <path d="M104 361 48 337 32 354 92 409 119 403Z" fill="url(#throne-steel)" stroke="#dce8ef" stroke-width="3"/>
-                    <path d="M311 361 370 337 388 354 326 409 300 403Z" fill="url(#throne-steel)" stroke="#dce8ef" stroke-width="3"/>
-                    <path d="M131 424 116 493 151 493 174 433M281 424 303 493 337 493 305 419" fill="url(#throne-dark)" stroke="#9eafba" stroke-width="4"/>
-                    <path d="M95 492 346 492 367 526 76 526Z" fill="url(#throne-steel)" stroke="#dce8ef" stroke-width="3"/>
-                    <path d="M119 508 323 508" stroke="#172833" stroke-width="8"/>
-                    <g fill="url(#throne-steel)" stroke="#dce8ef" stroke-width="2" stroke-linejoin="round">
-                        <path d="M30 480 142 342 151 354 58 502Z"/><path d="M390 480 278 342 268 354 362 502Z"/>
-                        <path d="M178 452 207 350 220 350 242 452 211 482Z"/>
-                    </g>
-                    <g stroke="#c6a66a" stroke-width="5" stroke-linecap="round">
-                        <path d="M145 365 95 350M275 365 326 350M188 448 235 448"/>
-                    </g>
-                    <path d="M96 532 327 532" stroke="#c6a66a" stroke-width="2" opacity=".7"/>
-                </svg>
+                <img
+                    class="got-throne-photo"
+                    src="https://www.kindpng.com/picc/m/5-52157_daenerys-targaryen-iron-throne-jon-snow-robert-baratheon.png"
+                    alt="The Iron Throne from Game of Thrones, built from swords"
+                    loading="eager"
+                    decoding="async">
             </figure>
             <h1 class="name" aria-label="Siriki Sai Dhanush">
                 <span class="line"><span>Siriki Sai</span></span>
@@ -391,7 +360,7 @@
             <a href="#home" class="to-top">Back to top &#8593;</a>
         </div>
         <small class="media-credit">
-            Dragon flight background: <a href="https://pixabay.com/videos/dragon-fantasy-mythical-creature-336626/" target="_blank" rel="noopener noreferrer">Dragon, fantasy, mythical</a> by Andavi1062 / Pixabay (AI-generated video, shared under the Pixabay Content License). Snowfall, sword cursor and sword-throne illustration are rendered locally.
+            Dragon footage: <a href="https://www.youtube.com/watch?v=1Mlhnt0jMlg" target="_blank" rel="noopener noreferrer">Game of Thrones Season 7 Official Trailer</a> by HBO, embedded from HBO's verified YouTube channel. Iron Throne transparent PNG: <a href="https://www.kindpng.com/imgv/biRxi_daenerys-targaryen-iron-throne-jon-snow-robert-baratheon/" target="_blank" rel="noopener noreferrer">KindPNG</a> (source page lists Personal Use Only).
         </small>
     </footer>
 
