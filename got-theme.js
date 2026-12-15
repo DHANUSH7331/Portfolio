@@ -3,6 +3,32 @@
   "use strict";
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  /* Play the user's selected Vlipsy clip as an unfiltered background. */
+  var backgroundVideo = document.querySelector(".got-dragon-video");
+  if (backgroundVideo) {
+    backgroundVideo.muted = true;
+    backgroundVideo.defaultMuted = true;
+    backgroundVideo.playsInline = true;
+    var startBackgroundVideo = function () {
+      if (document.hidden) return;
+      var playResult = backgroundVideo.play();
+      if (playResult && typeof playResult.catch === "function") {
+        playResult.catch(function () {});
+      }
+    };
+    backgroundVideo.addEventListener("error", function () {
+      backgroundVideo.setAttribute("data-failed", "true");
+    });
+    backgroundVideo.addEventListener("playing", function () {
+      backgroundVideo.removeAttribute("data-failed");
+    });
+    document.addEventListener("visibilitychange", function () {
+      if (document.hidden) backgroundVideo.pause();
+      else startBackgroundVideo();
+    });
+    startBackgroundVideo();
+  }
+
   /* Dragon footage is an official YouTube embed; the CSS gradient stays beneath it as a fallback. */
 
   /* Local snow animation pauses when the tab is hidden. */
