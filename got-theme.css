@@ -122,3 +122,91 @@ html.got-sword-cursor,html.got-sword-cursor *{cursor:none!important}
  .got-fireburst,#got-sword-cursor{animation:none!important;transition:none!important}
  .got-fireburst{display:none}
 }
+
+
+/* ===== Hero refinement: bring the name forward and blend the transparent throne ===== */
+.got-dragon-backdrop {
+  background:
+    radial-gradient(ellipse at 68% 46%, rgba(73, 105, 126, .22) 0%, rgba(15, 31, 44, .12) 34%, transparent 64%),
+    linear-gradient(115deg, #03080d 0%, #07111a 48%, #03080d 100%);
+}
+.got-dragon-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(2, 6, 10, .56), transparent 58%, rgba(2, 6, 10, .28));
+}
+.hero {
+  padding-top: clamp(68px, 8vh, 88px);
+  padding-bottom: 34px;
+  justify-content: flex-start;
+}
+.hero .status {
+  margin: 0 0 12px;
+}
+.hero .name {
+  position: relative;
+  z-index: 4;
+  max-width: min(70%, 1080px);
+  margin: 0;
+  line-height: .84;
+}
+.hero .name .line > span {
+  transform: none !important;
+}
+.got-hero-throne {
+  position: absolute;
+  z-index: 2;
+  top: 50%;
+  right: clamp(8px, 3vw, 38px);
+  width: clamp(190px, 26vw, 340px);
+  margin: 0;
+  transform: translateY(-50%);
+  padding: 0;
+  background: transparent !important;
+  border: 0;
+  box-shadow: none;
+  opacity: .9;
+  pointer-events: none;
+}
+.got-throne-caption {
+  display: none !important;
+}
+.got-throne-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  object-fit: contain;
+  background: transparent !important;
+  mix-blend-mode: screen;
+  filter: brightness(1.08) drop-shadow(0 14px 24px rgba(0, 0, 0, .46));
+}
+.hero .status,
+.hero .name,
+.hero .hero-row,
+.hero .scroll-cue {
+  position: relative;
+  z-index: 4;
+}
+@media (max-width: 900px) {
+  .hero .name { max-width: 72%; }
+  .got-hero-throne {
+    right: 1vw;
+    width: clamp(175px, 31vw, 270px);
+    opacity: .82;
+  }
+}
+@media (max-width: 680px) {
+  .hero .name,
+  .hero .hero-row { max-width: 100%; }
+  .got-hero-throne {
+    top: auto;
+    right: 0;
+    bottom: 5vh;
+    width: clamp(108px, 31vw, 150px);
+    transform: none;
+    opacity: .78;
+  }
+}
