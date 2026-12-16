@@ -106,7 +106,7 @@
     function place(el, p, off) { el.style.transform = "translate3d(" + (p.x - off) + "px," + (p.y - off) + "px,0)"; }
     function paintAll() { place(mainW, main, TIP); for (var k = 0; k < N; k++) place(trailW[k], trail[k], HALF); }
     function look() {
-      var burning = html.classList.contains("dracarys-on");
+      var burning = (html.classList.contains("dracarys-on") || html.classList.contains("fire"));
       var hot = hov || burning;
       mainI.style.transform = shown ? "scale(" + ((hov ? 1.18 : 1) * (down ? 0.86 : 1)) + ") rotate(" + (down ? -14 : hov ? -8 : 0) + "deg)" : "scale(0) rotate(0deg)";
       mainI.style.opacity = shown ? "1" : "0";

@@ -85,46 +85,35 @@
     }, 120);
   })();
 
-  /* ================= Iron Throne ================= */
-  (function () {
-    var host = doc.getElementById("throne-art");
-    if (!host) return;
-    var seed = 7;
-    function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-    var cx = 300, cy = 455, N = 54, blades = "", i;
-    for (i = 0; i < N; i++) {
-      var u = i / (N - 1), edge = Math.abs(u - 0.5) * 2;
-      var ang = -84 + 168 * u + (rnd() - 0.5) * 5;
-      var len = 250 + (1 - edge * 0.55) * 170 + rnd() * 55;
-      var w = 7 + rnd() * 6;
-      var d = "M" + (cx - w / 2) + " " + cy + " L" + (cx - w * 0.35) + " " + (cy - len * 0.55) + " L" + cx + " " + (cy - len) +
-              " L" + (cx + w * 0.35) + " " + (cy - len * 0.55) + " L" + (cx + w / 2) + " " + cy + " Z";
-      blades += '<path class="blade" d="' + d + '" transform="rotate(' + ang.toFixed(1) + " " + cx + " " + cy + ')"/>';
-    }
-    host.innerHTML =
-      '<svg viewBox="-40 -50 680 700" role="img" aria-label="The Iron Throne">' +
-      '<defs><linearGradient id="thr-steel" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#8aa3b8"/><stop offset="0.5" stop-color="#2b3b4a"/><stop offset="1" stop-color="#0d1721"/></linearGradient></defs>' +
-      blades +
-      '<path class="th-dark" d="M190 455 L205 255 L300 220 L395 255 L410 455 Z"/>' +
-      '<path class="th-dark" d="M182 440 L70 424 L36 452 L182 472 Z"/>' +
-      '<path class="th-dark" d="M418 440 L530 424 L564 452 L418 472 Z"/>' +
-      '<rect class="th-dark" x="180" y="455" width="240" height="72" rx="3"/>' +
-      '<path d="M196 470 H404" stroke="rgba(200,228,250,.25)" stroke-width="2"/>' +
-      '<rect class="th-dark" x="150" y="527" width="300" height="34"/>' +
-      '<rect class="th-dark" x="118" y="561" width="364" height="34"/>' +
-      '<rect class="th-dark" x="84" y="595" width="432" height="34"/>' +
-      "</svg>";
-  })();
-
-  /* ================= Dracarys ================= */
+  /* ================= Dracarys: a burst of dragonfire, then the whole site turns to fire ================= */
   (function () {
     var glow = doc.createElement("div"); glow.className = "dracarys-glow"; glow.setAttribute("aria-hidden", "true");
     var word = doc.createElement("div"); word.className = "dracarys-word"; word.setAttribute("aria-hidden", "true"); word.textContent = "Dracarys";
     body.appendChild(glow); body.appendChild(word);
-    var cv = null, ctx = null, W = 0, H = 0, dpr = 1, parts = [], busy = false, t0 = 0, lastT = 0;
+    var cv = null, ctx = null, W = 0, H = 0, dpr = 1, parts = [], busy = false, t0 = 0, lastT = 0, fireOn = false;
     var DUR = 2300;
-
+    var G = window.__gotColors = window.__gotColors || { contact: ["#ffffff", "#dcecf9", "#8fb4d6"] };
+    var PAL = {
+      snow: { contact: ["#ffffff", "#dcecf9", "#8fb4d6"], s1: "rgba(160,205,240,0.34)", s2: "rgba(160,205,240,0.45)", s3: "#f4fbff", s4: "rgba(235,244,252,.8)", s5: "#cfe6f7" },
+      fire: { contact: ["#fff3d6", "#ffb454", "#ff6a1a"], s1: "rgba(255,150,60,0.34)", s2: "rgba(255,150,60,0.45)", s3: "#fff2e0", s4: "rgba(246,237,225,.8)", s5: "#ff7a1a" }
+    };
+    function setFire(on) {
+      fireOn = !!on;
+      html.classList.toggle("fire", fireOn);
+      var p = on ? PAL.fire : PAL.snow;
+      for (var k in p) {
+        if (k === "contact") { if (!G.contact) G.contact = []; for (var i = 0; i < p.contact.length; i++) G.contact[i] = p.contact[i]; }
+        else G[k] = p[k];
+      }
+      if (window.__gotSnow) window.__gotSnow.ember(fireOn);
+      var m = doc.querySelector(".got-motto"); if (m) m.textContent = on ? "Fire and blood" : "Winter is coming";
+      var tc = doc.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", on ? "#0b0503" : "#05080d");
+      var label = on ? "Winter" : "Dracarys";
+      var b1 = doc.getElementById("dracarys-btn"), b2 = doc.getElementById("dracarys-fab");
+      if (b1) { b1.textContent = label; b1.setAttribute("aria-pressed", String(on)); }
+      if (b2) { b2.textContent = label; b2.setAttribute("aria-pressed", String(on)); }
+      var hint = doc.querySelector(".dracarys-hint"); if (hint) hint.textContent = on ? "The realm burns. Press again to bring back the snow" : "Press the button, or type it";
+    }
     function ensureCanvas() {
       if (!cv) { cv = doc.createElement("canvas"); cv.id = "got-fire"; cv.setAttribute("aria-hidden", "true"); body.appendChild(cv); ctx = cv.getContext("2d"); }
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -143,9 +132,9 @@
     }
     function end() {
       html.classList.remove("dracarys-on");
-      var art = doc.getElementById("throne-art"); if (art) art.classList.remove("is-lit");
+      var art = doc.getElementById("throne-art"); if (art) art.classList.toggle("is-lit", fireOn);
       if (cv) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height); }
-      setTimeout(function () { if (window.__gotSnow) window.__gotSnow.ember(false); busy = false; }, 900);
+      setTimeout(function () { busy = false; }, 600);
     }
     function frame(t) {
       var el = t - t0, dt = Math.min((t - lastT) / 1000, 0.05); lastT = t;
@@ -168,10 +157,16 @@
     function ignite() {
       if (busy) return;
       busy = true;
+      if (fireOn) {
+        html.classList.add("frost-flash"); setFire(false);
+        var art0 = doc.getElementById("throne-art"); if (art0) art0.classList.remove("is-lit");
+        setTimeout(function () { html.classList.remove("frost-flash"); busy = false; }, 900);
+        return;
+      }
       html.classList.remove("dracarys-on"); void html.offsetWidth; html.classList.add("dracarys-on");
       var art = doc.getElementById("throne-art"); if (art) art.classList.add("is-lit");
-      if (window.__gotSnow) window.__gotSnow.ember(true);
-      if (reduce) { setTimeout(end, 1800); return; }
+      if (reduce) { setFire(true); setTimeout(end, 1800); return; }
+      setTimeout(function () { setFire(true); }, 900);
       ensureCanvas(); parts = []; t0 = performance.now(); lastT = t0;
       requestAnimationFrame(frame);
     }

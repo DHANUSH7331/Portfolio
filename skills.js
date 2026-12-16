@@ -1,3 +1,5 @@
+function GC(k,d){var g=window.__gotColors;return (g&&g[k])||d;}
+window.__gotColors=window.__gotColors||{contact:["#ffffff","#dcecf9","#8fb4d6"]};
 /* Skills: rotating orbit + connected side lists */
 (function () {
   "use strict";
@@ -187,7 +189,7 @@
       });
       var lastG = geo[geo.length - 1];
       var base = document.createElementNS(svgNS, "g");
-      base.setAttribute("fill", "none"); base.setAttribute("stroke", "rgba(160,205,240,0.34)"); base.setAttribute("stroke-width", "1.5");
+      base.setAttribute("fill", "none"); base.setAttribute("stroke", GC("s1","rgba(160,205,240,0.34)")); base.setAttribute("stroke-width", "1.5");
       var trunk = document.createElementNS(svgNS, "path"); trunk.setAttribute("d", "M" + N + " " + U + " V" + (lastG.cy - lastG.r)); base.appendChild(trunk);
       geo.forEach(function (g) {
         var p = document.createElementNS(svgNS, "path");
@@ -202,8 +204,8 @@
       geo.forEach(function (g, i) {
         var d = "M" + N + " " + U + " V" + (g.cy - g.r) + " Q" + N + " " + g.cy + " " + (N + g.dir * g.r) + " " + g.cy + " H" + g.x1;
         var trail = document.createElementNS(svgNS, "path"), headP = document.createElementNS(svgNS, "path");
-        trail.setAttribute("d", d); trail.setAttribute("stroke", "rgba(160,205,240,0.45)"); trail.setAttribute("stroke-width", "2");
-        headP.setAttribute("d", d); headP.setAttribute("stroke", "#f4fbff"); headP.setAttribute("stroke-width", "2.4");
+        trail.setAttribute("d", d); trail.setAttribute("stroke", GC("s2","rgba(160,205,240,0.45)")); trail.setAttribute("stroke-width", "2");
+        headP.setAttribute("d", d); headP.setAttribute("stroke", GC("s3","#f4fbff")); headP.setAttribute("stroke-width", "2.4");
         g2.appendChild(trail); g2.appendChild(headP);
         var len = trail.getTotalLength(), gap = len + PULSE + 10;
         trail.style.strokeDasharray = PULSE + " " + gap; headP.style.strokeDasharray = HEAD + " " + gap;
@@ -214,9 +216,9 @@
         anims.push(trail.animate([{ strokeDashoffset: PULSE + "px", offset: 0 }, { strokeDashoffset: (-len) + "px", offset: f }, { strokeDashoffset: (-len) + "px", offset: 1 }], o1));
         anims.push(headP.animate([{ strokeDashoffset: HEAD + "px", offset: 0 }, { strokeDashoffset: (HEAD - PULSE - len) + "px", offset: f }, { strokeDashoffset: (HEAD - PULSE - len) + "px", offset: 1 }], o1));
         var a0 = Math.max(0, arrive - 0.08) / cycle, a1 = Math.min(0.97, a0 + 0.15 / cycle), a2 = Math.min(0.99, a0 + 1.05 / cycle);
-        var dim = "rgba(235,244,252,.8)";
+        var dim = GC("s4","rgba(235,244,252,.8)");
         anims.push(glows[i].animate([{ opacity: 0, offset: 0 }, { opacity: 0, offset: a0 }, { opacity: 1, offset: a1 }, { opacity: 0, offset: a2 }, { opacity: 0, offset: 1 }], o1));
-        anims.push(icos[i].animate([{ color: dim, offset: 0 }, { color: dim, offset: a0 }, { color: "#cfe6f7", offset: a1 }, { color: dim, offset: a2 }, { color: dim, offset: 1 }], o1));
+        anims.push(icos[i].animate([{ color: dim, offset: 0 }, { color: dim, offset: a0 }, { color: GC("s5","#cfe6f7"), offset: a1 }, { color: dim, offset: a2 }, { color: dim, offset: 1 }], o1));
       });
       anims.forEach(function (a) { if (el._inView) a.play(); else a.pause(); });
     }
