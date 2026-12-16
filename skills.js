@@ -225,6 +225,7 @@ window.__gotColors=window.__gotColors||{contact:["#ffffff","#dcecf9","#8fb4d6"]}
 
     var raf = 0;
     function schedule() { if (raf) return; raf = requestAnimationFrame(function () { raf = 0; compute(); }); }
+    (window.__gotRecolor = window.__gotRecolor || []).push(schedule);
     if ("ResizeObserver" in window) new ResizeObserver(schedule).observe(el); else window.addEventListener("resize", schedule);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
     schedule();

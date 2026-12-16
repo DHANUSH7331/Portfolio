@@ -112,6 +112,7 @@
       var b1 = doc.getElementById("dracarys-btn"), b2 = doc.getElementById("dracarys-fab");
       if (b1) { b1.textContent = label; b1.setAttribute("aria-pressed", String(on)); }
       if (b2) { b2.textContent = label; b2.setAttribute("aria-pressed", String(on)); }
+      setTimeout(function () { (window.__gotRecolor || []).forEach(function (f) { f(); }); }, 60);
       var hint = doc.querySelector(".dracarys-hint"); if (hint) hint.textContent = on ? "The realm burns. Press again to bring back the snow" : "Press the button, or type it";
     }
     function ensureCanvas() {
