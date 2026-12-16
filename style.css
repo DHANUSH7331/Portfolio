@@ -617,3 +617,6 @@ html.fire .cur-main .blade-c{fill:#ffc27a;stroke:#ff7a1a}
 html.fire .cur-trail{background:rgba(255,140,50,1);box-shadow:0 0 10px rgba(255,110,30,.9)}
 html.fire .dracarys-btn,html.fire .dracarys-fab{border-color:#ff8a3c;color:#fff;box-shadow:0 0 28px rgba(255,110,30,.4)}
 html.frost-flash .dracarys-glow{background:radial-gradient(circle at 50% 50%,rgba(225,242,255,.85),rgba(120,170,215,.3) 50%,transparent 75%);animation:dracGlow .9s ease both}
+
+/* Stark sigil logo */
+.brand-mark svg{display:block;width:24px;height:24px}
