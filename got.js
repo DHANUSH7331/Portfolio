@@ -90,16 +90,15 @@
     var glow = doc.createElement("div"); glow.className = "dracarys-glow"; glow.setAttribute("aria-hidden", "true");
     var word = doc.createElement("div"); word.className = "dracarys-word"; word.setAttribute("aria-hidden", "true"); word.textContent = "Dracarys";
     body.appendChild(glow); body.appendChild(word);
-    var flame = doc.getElementById("got-flame"), floorV = doc.getElementById("fire-floor-vid");
+    var burst = doc.getElementById("fire-burst"), band = doc.getElementById("fire-band");
     var busy = false, fireOn = false;
     var G = window.__gotColors = window.__gotColors || { contact: ["#ffffff", "#dcecf9", "#8fb4d6"] };
     var PAL = {
       snow: { contact: ["#ffffff", "#dcecf9", "#8fb4d6"], s1: "rgba(160,205,240,0.34)", s2: "rgba(160,205,240,0.45)", s3: "#f4fbff", s4: "rgba(235,244,252,.8)", s5: "#cfe6f7" },
       fire: { contact: ["#fff3d6", "#ffb454", "#ff6a1a"], s1: "rgba(255,150,60,0.34)", s2: "rgba(255,150,60,0.45)", s3: "#fff2e0", s4: "rgba(246,237,225,.8)", s5: "#ff7a1a" }
     };
-    var saveData = navigator.connection && navigator.connection.saveData;
-    if (flame && !saveData) setTimeout(function () { try { flame.preload = "auto"; flame.load(); } catch (e) {} }, 3500);
-
+    function playVid(v) { if (!v) return; try { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {} }
+    function prefetch() { [burst, band].forEach(function (v) { if (v && v.preload !== "auto") { v.preload = "auto"; try { v.load(); } catch (e) {} } }); }
     function setFire(on) {
       fireOn = !!on;
       html.classList.toggle("fire", fireOn);
@@ -109,53 +108,49 @@
         else G[k] = p[k];
       }
       if (window.__gotSnow) window.__gotSnow.ember(fireOn);
-      if (floorV) {
-        if (on) { var pr = floorV.play(); if (pr && pr.catch) pr.catch(function () {}); }
-        else setTimeout(function () { if (!fireOn) floorV.pause(); }, 1600);
-      }
-      var m = doc.querySelector(".got-motto"); if (m) m.textContent = on ? "Fire and blood" : "Winter is coming";
+      if (!on && band) band.pause();
+      var m = doc.querySelector(".got-motto"); if (m) m.textContent = on ? "Fire and blood" : "Rising to claim the throne";
       var tc = doc.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute("content", on ? "#0b0503" : "#05080d");
       var label = on ? "Winter" : "Dracarys";
       var b1 = doc.getElementById("dracarys-btn"), b2 = doc.getElementById("dracarys-fab");
       if (b1) { b1.textContent = label; b1.setAttribute("aria-pressed", String(on)); }
       if (b2) { b2.textContent = label; b2.setAttribute("aria-pressed", String(on)); }
-      setTimeout(function () { (window.__gotRecolor || []).forEach(function (f) { f(); }); }, 60);
       var hint = doc.querySelector(".dracarys-hint"); if (hint) hint.textContent = on ? "The realm burns. Press again to bring back the snow" : "Press the button, or type it";
+      setTimeout(function () { (window.__gotRecolor || []).forEach(function (f) { f(); }); }, 60);
+    }
+    function end() {
+      html.classList.remove("dracarys-on");
+      var art = doc.getElementById("throne-art"); if (art) art.classList.toggle("is-lit", fireOn);
+      if (burst) burst.pause();
+      setTimeout(function () { busy = false; }, 600);
     }
     function ignite() {
       if (busy) return;
       busy = true;
-      var art = doc.getElementById("throne-art");
       if (fireOn) {
         html.classList.add("frost-flash"); setFire(false);
-        if (art) art.classList.remove("is-lit");
+        var art0 = doc.getElementById("throne-art"); if (art0) art0.classList.remove("is-lit");
         setTimeout(function () { html.classList.remove("frost-flash"); busy = false; }, 900);
         return;
       }
       html.classList.remove("dracarys-on"); void html.offsetWidth; html.classList.add("dracarys-on");
-      if (art) art.classList.add("is-lit");
-      var flipped = false, finished = false;
-      function flip() { if (!flipped) { flipped = true; setFire(true); } }
-      function finish() {
-        if (finished) return; finished = true; flip();
-        if (flame) { flame.classList.remove("on"); try { flame.pause(); } catch (e) {} }
-        html.classList.remove("dracarys-on");
-        if (art) art.classList.toggle("is-lit", fireOn);
-        setTimeout(function () { busy = false; }, 600);
-      }
-      if (reduce || !flame) { setTimeout(flip, 500); setTimeout(finish, 1800); return; }
-      try { flame.currentTime = 0; flame.playbackRate = 1.4; } catch (e) {}
-      var pr = flame.play();
-      flame.classList.add("on");
-      flame.onended = finish;
-      flame.onerror = function () { finish(); };
-      if (pr && pr.catch) pr.catch(function () { flip(); setTimeout(finish, 1500); });
-      setTimeout(flip, 1900);
-      setTimeout(finish, 7600);
+      var art = doc.getElementById("throne-art"); if (art) art.classList.add("is-lit");
+      if (reduce) { setFire(true); setTimeout(end, 1800); return; }
+      prefetch(); playVid(burst);
+      setTimeout(function () { setFire(true); playVid(band); }, 900);
+      setTimeout(end, 3800);
     }
     var b1 = doc.getElementById("dracarys-btn"), b2 = doc.getElementById("dracarys-fab");
-    if (b1) b1.addEventListener("click", ignite);
-    if (b2) b2.addEventListener("click", ignite);
+    [b1, b2].forEach(function (b) {
+      if (!b) return;
+      b.addEventListener("click", ignite);
+      ["pointerenter", "touchstart", "focus"].forEach(function (ev) { b.addEventListener(ev, prefetch, { passive: true }); });
+    });
+    var th = doc.getElementById("throne");
+    if (th && "IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { prefetch(); io.disconnect(); } }, { rootMargin: "600px" });
+      io.observe(th);
+    } else setTimeout(prefetch, 4000);
     var typed = "";
     window.addEventListener("keydown", function (e) {
       var t = e.target; if (t && /^(input|textarea|select)$/i.test(t.tagName)) return;

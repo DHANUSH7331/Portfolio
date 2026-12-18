@@ -632,3 +632,16 @@ html.fire .fire-floor-vid{opacity:.9}
 html.fire .fire-floor{opacity:.55}
 @media(max-width:700px){.fire-floor-vid{height:46vh}}
 @media(prefers-reduced-motion:reduce){.fire-floor-vid{display:none}}
+
+
+/* =====================================================================
+   Original Stark sigil logo + real flame footage
+   ===================================================================== */
+.brand-mark{display:block;width:auto;height:auto;background:none;border-radius:0}
+.brand-mark img{display:block;height:40px;width:auto;filter:drop-shadow(0 0 8px rgba(var(--c1),.35));transition:filter .6s ease}
+html.fire .brand-mark img{filter:drop-shadow(0 0 10px rgba(255,120,30,.85)) sepia(.35) saturate(1.5) hue-rotate(-12deg)}
+.fire-burst{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:99985;mix-blend-mode:screen;pointer-events:none;opacity:0;transition:opacity .5s ease}
+html.dracarys-on .fire-burst{opacity:1}
+.fire-band{position:fixed;left:0;right:0;bottom:0;width:100%;height:46vh;object-fit:cover;object-position:50% 100%;z-index:4;mix-blend-mode:screen;pointer-events:none;opacity:0;transition:opacity 1.2s ease;-webkit-mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.7) 38%,transparent 100%);mask-image:linear-gradient(to top,#000 0,rgba(0,0,0,.7) 38%,transparent 100%)}
+html.fire .fire-band{opacity:.9}
+@media(prefers-reduced-motion:reduce){.fire-burst,.fire-band{display:none}}
