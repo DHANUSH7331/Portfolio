@@ -534,7 +534,7 @@ main>section:not(#home)::before{background:linear-gradient(to bottom,rgba(var(--
 .pj-frame.logo{aspect-ratio:16/10}
 .pj-frame.logo img{height:auto}
 .ed-img .pj-frame{aspect-ratio:auto}
-.portrait img{aspect-ratio:auto;height:auto;filter:none}
+.portrait img{display:block;aspect-ratio:4/5;height:auto;object-fit:cover;object-position:center center;filter:saturate(1.02) contrast(1.035)}
 
 
 /* =====================================================================
